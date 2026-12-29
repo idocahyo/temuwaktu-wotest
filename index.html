@@ -365,6 +365,369 @@ body:has(#photo-viewer[open]){overflow:hidden}
 }
 @media(min-width:761px) and (max-width:1100px){.cover>img.pic-senja{width:132%;object-position:50% 66%}}
 
+[hidden]{display:none!important}
+.dp-stack,.linked-events{display:inline-grid;justify-items:start;gap:2px}
+.dp-stack .fix-amount{font-size:.83rem;padding:3px 0;min-height:28px;color:var(--blue)}
+.dp-fields,.client-inline{border-top:1px solid var(--line);padding-top:15px}
+.dp-result{font-weight:650;color:var(--blue)}
+#link-info{margin-top:6px}
+.adjust-row{display:flex;gap:8px;align-items:center;margin-top:18px;font-size:.91rem}
+.adjust-row input{width:18px;height:18px;accent-color:var(--blue);flex-shrink:0}
+.pay-review,.balance-note{background:#eef5f2;border-radius:10px;margin:18px 0;padding:14px;color:#164d43;font-size:.94rem}
+.pay-review div,.balance-note,.event-copy footer,.chart-footer{display:flex;align-items:center;justify-content:space-between;gap:5px 12px;flex-wrap:wrap}
+.pay-review div+div{margin-top:8px}
+.event-copy footer .link-button{padding:3px}
+.graph-readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 24px;border-top:1px solid var(--line);padding-top:16px;gap:10px}
+.graph-readout span,.graph-readout small,.anchor-date{font-size:.86rem;color:var(--soft);display:flex;align-items:center;gap:7px}
+.graph-readout strong{display:block;font-size:clamp(1.1rem,2vw,1.44rem);font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.025em;margin:3px 0}
+.graph-readout i{display:inline-block;width:16px;border-top:3px solid var(--accent)}
+.graph-readout>div:last-child i{border-top-style:dashed}
+.graph-body{padding:12px 5% 47px max(7%,62px)}
+.graph-plot{position:relative;height:222px}
+.graph-plot svg{width:100%;height:100%;position:absolute;inset:0;overflow:visible}
+.axis-line{position:absolute;left:0;right:0;border-top:1px solid #e9ebf0}
+.axis-line.zero{border-color:#a3aabb}
+.axis-line span{position:absolute;right:calc(100% + 11px);transform:translateY(-50%);color:var(--soft);font-size:.78rem;white-space:nowrap}
+.graph-point{position:absolute;top:0;bottom:0;transform:translateX(-50%);color:var(--soft);font-size:.83rem;font-weight:500}
+.graph-point span{position:absolute;top:calc(100% + 4px);white-space:nowrap}
+.graph-point i{position:absolute;left:50%;width:9px;height:9px;border-radius:50%;border:1.4px solid #fff;transform:translate(-50%,-50%)}
+.graph-point[aria-pressed=true]::before,.graph-point:hover::before{content:"";position:absolute;inset:0 auto 0 50%;border-left:1px dashed #81889d}
+.graph-point[aria-pressed=true] i{width:12px;height:12px;border:2px solid white}
+.graph-point[aria-pressed=true] span{color:var(--blue);font-weight:700}
+.chart-footer{padding:14px 24px;border-top:1px solid var(--line);font-size:.92rem}
+.anchor-date input,.calendar-controls input{background:white;border:1px solid #d6dae3;border-radius:8px;padding:7px 10px;min-height:38px;font-size:.91rem;color:var(--ink);min-width:0}
+.schedule-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr);gap:18px;align-items:start}
+.dates-list{list-style:none;margin:0;padding:0 20px 10px}
+.dates-list li{border-top:1px solid var(--line);display:grid;grid-template-columns:56px 1fr;column-gap:12px;row-gap:5px;padding:13px 0;font-size:.93rem}
+.date-col{grid-row:1/3;font-weight:650}
+.dates-list .tag{justify-self:start;font-size:.76rem;padding:2px 7px}
+.dates-list .small{margin-top:4px}
+.calendar .cal-day{display:block;min-width:0;text-align:left;align-content:start;padding:7px;min-height:105px}
+.cal-day[aria-pressed=true]{background:#eef2ff;box-shadow:inset 0 0 0 2px var(--blue)}
+.cal-day:hover:not(.blank){background:var(--wash)}
+.cal-day .cal-event{font-size:.76rem;font-weight:550;padding:3px}
+.cal-event[data-kind=Vendor]{color:#974526;background:#fcf0e7}
+.cal-event[data-kind=Tagihan]{color:#106154;background:#e4f5ef}
+.cal-event[data-kind=Tugas],.cal-event[data-kind=Follow-up]{color:#49536c;background:#eff0f5}
+.calendar-controls{gap:4px}
+.calendar-controls .icon-button{width:34px}
+.calendar-controls .link-button{padding-left:5px}
+.calendar-controls input{max-width:168px}
+.toolbar>.link-button{white-space:normal;text-align:left}
+@media(max-width:980px){.schedule-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+  .cash-chart .actions,.cash-chart .flows,.anchor-date{width:100%;justify-content:space-between}
+  .cash-chart .flow{padding-inline:4px;flex:1}
+  .graph-readout{margin:0 13px;gap:6px;padding-top:12px}
+  .graph-readout span,.graph-readout small{font-size:.75rem;gap:4px}
+  .graph-readout i{width:10px}
+  .graph-readout strong{font-size:clamp(.82rem,3.55vw,1.12rem);letter-spacing:-.03em}
+  .graph-body{padding:10px 26px 52px 48px}
+  .graph-plot{height:164px}
+  .graph-point,.axis-line span{font-size:.71rem}
+  .axis-line span{right:calc(100% + 6px)}
+  .graph-point span{white-space:normal;line-height:1.15;max-width:28px}
+  .chart-footer{padding:13px 15px;gap:9px;font-size:.87rem}
+  .chart-footer .small{font-size:.76rem}
+  .dp-stack{justify-items:end}
+  .calendar .cal-day{min-height:54px;text-align:center;padding:5px 2px}
+  .cal-day>span{margin:auto}
+  .cal-labels{display:flex;justify-content:center;align-items:center;gap:3px;margin-top:4px}
+  .cal-labels .cal-event{background:var(--blue);font-size:0;border-radius:50%;margin:0;width:7px;height:7px}
+  .cal-labels [data-kind=Vendor]{background:#bd512d}
+  .cal-labels [data-kind=Tagihan]{background:#087560}
+  .cal-labels [data-kind=Tugas],.cal-labels [data-kind=Follow-up]{background:#81889d}
+  .cal-labels small{font-size:.7rem}
+  .calendar-controls{width:100%;justify-content:space-between}
+  .calendar-controls input{flex:1;width:100px;font-size:.87rem;padding-inline:4px}
+  .calendar-controls .icon-button{width:30px}
+  .day-panel{scroll-margin-bottom:90px}
+  .event-copy footer{font-size:.85rem}
+}
+.period-caption{padding:12px 0 0;margin:0 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 14px;border-top:1px solid var(--line);font-size:.9rem;font-weight:650}
+.period-caption span{color:var(--soft);font-size:.83rem;font-weight:400}
+.graph-readout{border:0;padding-top:12px}
+.graph-readout strong .num-full,.graph-readout strong .num-small{font:inherit;color:inherit;display:block}
+.graph-readout strong .num-small{display:none}
+.calendar-key{padding:14px 16px;display:flex;align-items:center;gap:7px 15px;flex-wrap:wrap;font-size:.78rem;color:var(--soft);border-top:1px solid var(--line)}
+.calendar-key span:before{content:"";background:var(--blue);width:8px;height:8px;display:inline-block;border-radius:50%;margin-right:5px}
+.calendar-key span:nth-child(2):before{background:#bd512d}
+.calendar-key span:nth-child(3):before{background:#087560}
+.calendar-key span:nth-child(4):before{background:#81889d}
+@media(max-width:760px){.period-caption{margin-inline:14px}.graph-readout strong .num-full{display:none}.graph-readout strong .num-small{display:block}.dp-stack .fix-amount{min-height:38px}.calendar-key{font-size:.74rem;gap:7px 12px}}
+
+:root{--paper:#f2f4f8;--blue:#2852d8;--ink:#131a29;--soft:#566174;--line:#dfe4ed}
+.panel{border-radius:15px}
+.heading .actions{min-width:0}
+.pair-line,.pair-identity,.project-row,.pair-links,.metric-label,.meter-row,.mix-item,.file-name,.file-link,.proof-block>div,.files>li,.file-count{display:flex;align-items:center}
+.pair-line{gap:24px;padding:21px 24px}
+.pair-line+.pair-line,.project-row+.project-row,.mix-item+.mix-item{border-top:1px solid var(--line)}
+.pair-identity{gap:17px;flex:0 0 37%;min-width:0}
+.pair-identity>img,.pair-identity>.type-icon{width:96px;height:88px;border-radius:11px;object-fit:cover;flex-shrink:0}
+.pair-identity h3{font-size:1.17rem;margin-bottom:5px}
+.pair-identity h3 button{letter-spacing:-.025em}
+.pair-links{gap:12px;margin-top:6px}
+.pair-links button,.pair-state button{font-size:.82rem;padding:5px 0}
+.pair-schedule{flex:1;min-width:0}
+.project-row{gap:16px;justify-content:space-between;padding:9px 0}
+.project-row>div:first-child{flex:1;min-width:0}
+.project-row .small{margin-top:4px}
+.pair-state{display:grid;gap:5px;justify-items:start}
+.project-row.prospect{color:var(--soft);font-size:.94rem}
+.project-row .button{color:var(--blue)}
+.pair-list+.panel{margin-top:0}
+.main:has(.pair-list) .search{width:325px;max-width:100%}
+.money-content{gap:16px}
+.money-tiles,.money-main{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.money-main{grid-template-columns:minmax(0,2.7fr) minmax(255px,1fr)}
+.metric{display:grid;justify-content:stretch;align-items:start;grid-template-rows:auto auto 48px auto;gap:7px;text-align:left;border-radius:15px;background:white;border:1px solid var(--line);padding:17px 19px;min-width:0;font-variant-numeric:tabular-nums}
+.metric:hover{border-color:#829bea;background:#fbfcff}
+.metric-label{justify-content:space-between;font-size:.94rem;color:#30384a}
+.metric-label svg{color:var(--soft)}
+.metric strong{font-size:1.87rem;letter-spacing:-.035em;line-height:1.15}
+.metric-foot{font-size:.8rem;font-weight:450;color:var(--soft);padding-top:3px}
+.metric-foot b{color:var(--ink);font-weight:650}
+.meter-row{align-self:center;gap:12px;justify-content:space-between;font-size:.88rem}
+.tile-meter{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;flex:1}
+.tile-meter i{height:12px;border-radius:2px;background:linear-gradient(90deg,var(--paint) var(--fill),#e7ebf1 var(--fill))}
+.cash-spark{width:100%;height:43px}
+.metric:has(.margin-dial){position:relative}
+.margin-dial{position:absolute;width:73px;height:73px;right:16px;bottom:42px;display:grid;place-items:center}
+.margin-dial svg,.margin-dial b{grid-area:1/1}
+.margin-dial svg{width:100%;height:100%}
+.margin-dial b{font-size:.84rem;color:#164a3d}
+.st-paid{--state:#087449;--tint:#d7f6e6;--tx:#055d3c}
+.st-part{--state:#e99518;--tint:#fff0cb;--tx:#804100}
+.st-open{--state:#345ee7;--tint:#e1eaff;--tx:#193fa9}
+.st-late{--state:#ce344b;--tint:#ffdee4;--tx:#9b182b}
+.payment-state{display:inline-flex;gap:5px;align-items:center;font-weight:650;font-size:.82rem;line-height:1.1;padding:7px 9px;color:var(--tx);background:var(--tint);border-radius:7px;white-space:nowrap}
+.st-paid.payment-state{background:var(--state);color:white}
+.payment-state svg{stroke-width:2.3}
+.status-mix{display:flex;flex-direction:column;padding:20px 20px 0}
+.status-mix h2,.cash-chart h2{font-size:1.16rem}
+.status-mix .small{margin-top:4px}
+.pay-spectrum{display:flex;gap:3px;margin:24px 0 12px;height:13px;border-radius:4px;overflow:hidden;background:var(--paper)}
+.pay-spectrum span{background:var(--state)}
+.mix-list{display:grid;flex:1}
+.mix-item{width:100%;padding:10px 0;gap:9px}
+.mix-item:hover{background:var(--paper)}
+.mix-item b{margin-left:auto;font-size:1.22rem;font-weight:650;font-variant-numeric:tabular-nums}
+.mix-item>svg{color:var(--soft)}
+.status-mix footer{border-top:1px solid var(--line);text-align:center;padding:9px 0}
+.cash-chart .panel-head{padding:17px 21px}
+.cash-chart .flow{padding-inline:10px}
+.graph-body{padding-right:6.5%;padding-bottom:38px}
+.graph-plot{height:175px}
+.chart-footer{padding:12px 21px}
+.money-main .anchor-date{font-size:0;gap:0}
+.money-main .anchor-date input{font-size:.84rem;padding:6px}
+.money-main .graph-readout strong{font-size:1.16rem}
+.money-content .table-scroll td{padding:13px 12px}
+.money-content .table-scroll th{padding:11px 12px}
+.money-content .table-scroll th:first-child,.money-content .table-scroll td:first-child{padding-left:20px}
+tbody tr:has(.st-paid){background:#f5fcf8}
+tbody tr:has(.st-late){background:#fff7f8}
+tbody tr:has(.st-part){background:#fffdf6}
+.editor-body>.payment-state{margin-bottom:15px}
+.proof-block{margin:17px 0;border-block:1px solid var(--line);padding:9px 0}
+.proof-block>div,.files>li,.file-name{justify-content:space-between;gap:10px}
+.proof-block h3,.file-field strong{font-size:.92rem}
+.proof-block .link-button{font-size:.84rem}
+.event-files .proof-block{margin:0;border:0;padding:0}
+.event-files .files{max-width:600px}
+.files>li{padding:6px 0}
+.file-link{text-align:left;min-width:0;max-width:100%;font-size:.87rem;color:var(--blue);padding:6px 0;overflow-wrap:anywhere}
+.file-link small{display:block;color:var(--soft);font-weight:450}
+.remove-file{font-size:.8rem;color:#a6253b;padding:8px 0}
+.removed .file-link{text-decoration:line-through;color:var(--soft)}
+.file-count{display:flex;align-items:center;gap:4px;width:fit-content;font-size:.77rem;color:#2942ae;margin-top:6px}
+.file-field{margin:8px 0 0;min-width:0}
+.file-pick{display:flex;gap:7px;align-items:center;justify-content:center;position:relative;font-size:.9rem;font-weight:600;color:var(--blue);background:#f7f9ff;border-radius:10px;border:1px dashed #8499d8;padding:16px;overflow:hidden;margin:8px 0}
+.file-pick:focus-within{outline:2px solid var(--blue)}
+.file-pick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.file-field small,.gc p{font-size:.83rem;color:var(--soft)}
+.pending span{display:block;font-size:.85rem;overflow-wrap:anywhere}
+#file-viewer{width:min(830px,96vw);border:0;border-radius:15px;padding:0;color:var(--ink)}
+#file-viewer::backdrop{background:#121929b3}
+.paper-preview{padding:15px;overflow:auto}
+.paper-preview img,.paper-preview iframe{display:block;width:100%;max-height:65dvh;object-fit:contain;border:0}
+.paper-preview iframe{height:65dvh}
+.file-name{overflow-wrap:anywhere;margin-bottom:12px}
+.gc h3{margin:0 0 6px}
+.gc .field,.gc p,.gc code{display:block;margin:10px 0}
+.gc select,.gc input{display:block;margin-top:6px}
+.gc details{border-radius:9px;background:var(--paper);padding:13px;margin-top:14px;font-size:.9rem}
+.gc summary{cursor:pointer;font-weight:650}
+.gc a{text-decoration:none}
+.manual-g{padding:16px 0;margin:16px 0;border-block:1px solid var(--line)}
+.calendar-add{font-size:.8rem;padding:6px 0}
+#gResult{color:var(--blue);font-weight:600}
+@media(max-width:1120px){
+  .money-tiles{gap:10px}.metric{padding:14px}.metric strong{font-size:1.6rem}
+  .margin-dial{position:static;width:49px;height:49px}.margin-dial b{font-size:.65rem}
+  .pair-line{padding:15px;gap:15px}.pair-identity>img,.pair-identity>.type-icon{width:64px;height:74px}
+  .metric-foot{font-size:.77rem}.tile-meter{gap:2px}.meter-row{gap:7px}
+}
+@media(max-width:980px){
+  .money-main{grid-template-columns:minmax(0,1fr)}
+  .mix-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.mix-item:nth-child(2){border-top:0}
+  .pay-spectrum{margin:16px 0 8px}
+  .metric strong{font-size:1.41rem}.metric-label{font-size:.84rem}
+  .pair-line{display:block}.pair-identity{margin-bottom:6px}
+  .pair-identity>img,.pair-identity>.type-icon{width:82px;height:75px}.project-row{border-top:1px solid var(--line)}
+}
+@media(max-width:760px){
+  html{scroll-padding-bottom:85px}
+  .nav-long{display:none}
+  .pair-line{padding:16px}.pair-identity{gap:12px;margin-bottom:13px}
+  .pair-identity>img,.pair-identity>.type-icon{width:68px;height:86px}
+  .pair-identity h3{font-size:1.04rem}.pair-identity .small{font-size:.8rem}
+  .pair-links{gap:9px}.project-row{display:grid;grid-template-columns:1fr auto;gap:10px 6px;padding:14px 0 0}.project-row>div:first-child{grid-column:1/-1}
+  .project-row+.project-row{margin-top:12px}
+  .project-row .button{font-size:.83rem;padding-inline:10px}.pair-state{gap:1px}
+  .heading:has([data-action=newProject]) .actions{gap:7px}
+  .heading:has([data-action=newProject]) .button{font-size:.82rem;padding-inline:9px}
+  .heading .filter{max-width:100%;flex:1;min-width:0}
+  .money-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .metric{padding:12px;gap:5px;grid-template-rows:auto auto 43px auto}
+  .metric-label{font-size:.82rem}.metric strong{font-size:1.38rem}
+  .metric-foot{font-size:.76rem;line-height:1.35}.metric-foot b{display:block}
+  .tile-meter{grid-template-columns:repeat(10,1fr);gap:2px}.tile-meter i{height:5px}
+  .meter-row{font-size:.74rem}.margin-dial{width:44px;height:44px}.margin-dial b{font-size:.61rem}
+  .cash-spark{height:38px}.money-main .anchor-date{font-size:.82rem}
+  .cash-chart .panel-head{padding:14px}
+  .money-main .graph-readout strong{font-size:.91rem}
+  .money-main .graph-body{padding:9px 29px 46px 48px}
+  .graph-point span{font-size:.68rem}
+  .chart-footer{padding:13px 14px}
+  .status-mix{padding:16px 15px 0}
+  .mix-list{grid-template-columns:1fr;gap:0}.mix-item:nth-child(2){border-top:1px solid var(--line)}
+  .money-content .table-scroll td,.money-content .table-scroll td:first-child{padding:0}
+  .file-field input,.gc input,.gc select{font-size:1rem}
+  .editor-body .clean-list li>div{min-width:0}
+}
+@media(max-width:380px){
+  .metric{padding:11px 9px}.metric-label{font-size:.77rem}.metric strong{font-size:1.24rem}
+  .heading .actions:has(.filter){width:100%}.heading:has([data-action=newProject]) .button{font-size:.77rem}.pair-links{gap:6px}
+}
+.gc a.button,.file-name a.button{display:inline-flex;align-items:center;gap:8px;max-width:100%;justify-content:center}
+.gc a:not([href]){opacity:.5;pointer-events:none}
+.tile-meter{grid-auto-flow:column;grid-template-rows:repeat(2,12px)}
+.tile-meter i{height:auto}
+.metric:has(.margin-dial) .metric-foot{grid-row:4}
+.metric:has(.margin-dial){align-content:stretch}
+.metric{align-content:stretch}
+.margin-dial{bottom:55px}
+.money-main .anchor-date input{font-size:.88rem}
+.proof-owner{font-size:.9rem;margin-top:13px}
+.files{min-width:0}
+.file-name{overflow-wrap:anywhere}
+.clean-list .files>li{padding:6px 0}
+.gc .field{min-width:0}
+.gc code{overflow-wrap:anywhere}
+.footer-link{display:block}
+@media(max-width:1120px){.margin-dial{grid-row:3}}
+@media(max-width:760px){
+  .margin-dial{width:49px;height:49px;justify-self:start}
+  .tile-meter{grid-template-rows:repeat(5,5px)}
+  .cash-chart .flow{white-space:nowrap;padding:6px 3px;font-size:.81rem}
+  .cash-chart .flow:nth-child(2){flex:1.22}
+  .cash-chart .flows{max-width:100%}
+  .money-content .graph-readout strong{font-size:.88rem}
+  .metric-label{gap:0}
+  .metric{grid-template-rows:auto auto 49px auto}
+  .metric-foot{padding-top:0}
+  .metric-label svg{width:12px}
+  .pair-identity .small{max-width:100%;text-wrap:balance}
+  .pair-identity>div{min-width:0}
+  .heading .actions:has([data-action=newProject]){width:100%}
+  .heading [data-action=newProject]{flex:1}
+  .nav-long{display:none}
+  .money-content .toolbar .filter{flex-basis:auto}
+}
+@media(max-width:365px){.metric-label{font-size:.74rem}.meter-row{gap:4px}.metric strong{font-size:1.18rem}.tile-meter{gap:1.5px}.money-content .graph-readout strong{font-size:.81rem}}
+@media(max-width:760px){
+ .heading:has([data-action=payments]) .actions{width:100%;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8px}
+ .heading:has([data-action=payments]) .filter{grid-column:1/-1;width:100%}
+ .heading:has([data-action=payments]) button{padding-inline:6px}
+ .cash-chart .flow{min-height:38px}
+}
+
+:root{--paper:#f5f6f8;--line:#e2e5eb;--ink:#182131;--soft:#515e70;--accent-ink:#2045bf;--panel-radius:13px;--control:8px;--space:16px;--pad:22px;--tap:115ms;--change:185ms;--panel-time:275ms;--ease:cubic-bezier(.2,.75,.2,1);--float:0 6px 18px #15254321;--hint:5;--body:.9375rem;--meta:.85rem}
+body{font-size:var(--body);font-variant-numeric:tabular-nums}
+h1{font-size:1.85rem}h2{font-size:1.16rem}h3{letter-spacing:-.015em}
+.mast-inner{height:68px}.main{padding-top:26px}.heading{margin-bottom:19px}
+.panel,.cover,.money-tiles,.photo-grid{border-radius:var(--panel-radius)}
+.panel,.money-tiles{border-color:#e5e8ec}
+.button,.filter,.search,.field input,.field select,.field textarea{border-radius:var(--control)}
+.button,.nav-button,.icon-button,.flow,.graph-point,.cal-day,.tab,.metric{transition:background var(--change),color var(--change),transform var(--tap) var(--ease)}
+.button:active,.icon-button:active,.flow:active{transform:translateY(1px);filter:brightness(.94)}
+.nav-button:has(.moving-rail):after{display:none}.moving-rail{position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--blue)}
+button:focus-visible,:focus-visible{outline:3px solid #2154d3;outline-offset:2px}
+::placeholder{color:#586577}
+.panel-head{padding:18px var(--pad)}.panel-body{padding:2px var(--pad) var(--pad)}
+.money-tiles{background:white;border:1px solid var(--line);gap:0;overflow:hidden}
+.metric{border:0;border-radius:0;padding:16px 20px;gap:5px;grid-template-rows:auto auto 56px auto;overflow-wrap:anywhere}
+.metric+.metric{border-left:1px solid var(--line)}.metric:focus-visible{outline-offset:-4px}
+.metric strong{font-size:1.68rem;letter-spacing:-.025em}
+.metric-label{font-weight:600}.metric-foot{font-size:var(--meta)}
+.meter-row{flex-direction:column;align-items:stretch;gap:5px;width:100%}
+.tile-meter{flex:none;grid-template-rows:repeat(2,9px);grid-template-columns:repeat(25,1fr);gap:2px}
+.meter-row b{display:flex;gap:5px;align-items:baseline;font-size:.84rem;line-height:1.15}
+.meter-row small{font-size:.8rem;color:var(--soft);font-weight:450}
+.margin-dial{position:static;grid-row:3;display:flex;gap:10px;width:auto;height:54px}
+.margin-dial svg{width:50px;height:50px}.margin-dial b{font-size:1rem}
+.cash-spark{height:48px;align-self:center}
+.status-mix{padding:18px 20px 0}.pay-spectrum{margin:18px 0 9px}
+.money-main .anchor-date{font-size:.8rem;gap:5px}.cash-chart .panel-head{gap:10px}
+.graph-plot{height:190px}.graph-point{width:calc(100% / 8);touch-action:manipulation}
+.point-tip{pointer-events:none;position:absolute;left:50%;bottom:56%;transform:translateX(var(--align));opacity:0;visibility:hidden;padding:10px 12px;background:#1b2538;color:white;white-space:nowrap;font-size:.8rem;border-radius:8px;box-shadow:var(--float);text-align:left;transition:opacity var(--tap) var(--ease)}
+.point-tip b{display:block;font-weight:500;margin-top:3px}
+.graph-point:is(:hover,:focus-visible){z-index:var(--hint)}
+.graph-point:is(:hover,:focus-visible) .point-tip{visibility:visible;opacity:1}
+.chart-footer{min-height:62px}.chart-footer .small{font-size:.85rem}
+.graph-readout>div:nth-child(2) i{border-top-style:double;border-top-width:4px}
+tbody tr:has(.payment-state),tbody tr:has(.st-paid),tbody tr:has(.st-part),tbody tr:has(.st-late){background:white}
+tbody tr:hover:has(td),tbody tr:focus-within:has(td){background:#f5f8ff}
+.table-scroll{border-radius:0 0 var(--panel-radius) var(--panel-radius)}
+th{font-size:.82rem;color:var(--soft);background:#f8f9fb}
+.numeric{text-align:right}.numeric .dp-stack{justify-items:end}.numeric .amount{font-weight:600}
+td{overflow-wrap:anywhere}.text-button,.file-link,.pair-identity>div,.clean-list li>div{min-width:0;overflow-wrap:anywhere}
+td .text-button{min-height:32px}.contact-photo{min-width:135px}
+.dp-stack .fix-amount,.pair-links button,.pair-state button,.calendar-add{min-height:34px}
+.calendar .cal-day:hover{background:#f4f6ff}.cal-day[aria-pressed=true]{background:#e8efff}
+.calendar .is-today>span{background:#214dca}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.editor{border-radius:14px 0 0 14px}.editor[open]{animation:none}
+.saved-note{border-radius:8px;padding:12px;background:#d7f6e6;color:#055d3c;margin-bottom:16px;font-weight:600}
+.editor-body{scroll-padding:20px}.editor-head h2{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){
+ dialog.editor,.toast,dialog#file-viewer{transition:opacity var(--change),transform var(--panel-time) var(--ease),display var(--panel-time) allow-discrete,overlay var(--panel-time) allow-discrete}
+ dialog.editor:not([open]){opacity:0;transform:translateX(24px);transition-duration:155ms}
+ .toast[hidden],#file-viewer:not([open]){opacity:0}
+ @starting-style{dialog.editor[open]{opacity:0;transform:translateX(32px)}.toast:not([hidden]),#file-viewer[open]{opacity:0}}
+ .error:not([hidden]),.saved-note,.gc-settings[open] p{animation:confirm var(--change) var(--ease)}
+ @keyframes confirm{from{opacity:.4}to{opacity:1}}
+}
+@media(min-width:761px) and (max-width:1100px){.metric{padding:15px 12px}.metric strong{font-size:1.45rem}.meter-row small{font-size:.76rem}.table-scroll td{padding:11px 10px}.numeric{white-space:nowrap}.money-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.metric:nth-child(n+3){border-top:1px solid var(--line)}.metric:nth-child(3){border-left:0}.graph-body{padding-right:7%}}
+@media(max-width:760px){
+ :root{--pad:16px}.main{padding-top:18px}h1{font-size:1.54rem}.mast-inner{height:60px}.heading{gap:11px}
+ .nav-long{display:inline}.n-clients{flex:1.5}.nav-button{font-size:.72rem}.nav-button[aria-current]{font-weight:750}.nav-button[aria-current]:after,.moving-rail{display:block;top:0;bottom:auto;height:2px;left:10%;right:10%}
+ .editor{border-radius:0}.metric{padding:13px 11px;grid-template-rows:auto auto 62px auto}
+ .metric strong{font-size:1.28rem}.metric-label{font-size:.82rem}.metric-foot{font-size:.8rem}
+ .metric:nth-child(n+3){border-top:1px solid var(--line)}.metric:nth-child(3){border-left:0}
+ .meter-row b{display:block;font-size:.81rem}.meter-row small{font-size:.75rem;display:block;margin-top:2px}
+ .margin-dial{gap:6px}.margin-dial b{font-size:.87rem}
+ .point-tip{font-size:.72rem;padding:8px}.graph-point span{font-size:.73rem}
+ .money-main .graph-body{padding-right:27px}.graph-plot{height:165px}
+ .panel-head{padding:15px}.table-scroll td.numeric{white-space:normal}.dp-stack .fix-amount,.pair-state button,.calendar-add,.pair-links button,.flow,.icon-button,.circle{min-height:40px}
+ .heading .actions{max-width:100%}.toolbar .actions .filter,.toolbar .actions .search{flex:1 1 100%;width:100%}
+ .pair-identity .small{font-size:.83rem}.cal-labels{overflow:hidden}.panel-head h2{font-size:1.08rem}
+ .contact-photo{min-width:0}.editor-foot{gap:7px}.editor-foot button{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.photo-button:hover img,.event-cover:hover img,.button:active,.flow:active,.icon-button:active{transform:none}}
+dialog.editor{position:fixed;inset:0 0 0 auto;flex-direction:column;overflow:hidden}dialog.editor::backdrop{transition:opacity 155ms,display 155ms allow-discrete,overlay 155ms allow-discrete}dialog.editor:not([open])::backdrop{opacity:0}@media(prefers-reduced-motion:reduce){dialog.editor::backdrop{transition:none}}
+
 </style>
 </head>
 <body>
@@ -379,6 +742,9 @@ body:has(#photo-viewer[open]){overflow:hidden}
 const demoDate = '2026-12-28';
 const storageKey = 'temuwaktu.demo.v1';
 const iconPaths = {
+  half:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18Z" fill="currentColor"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  attach:'<path d="M21 11 12 20a6 6 0 1 1-8.5-8.5L13 2a4 4 0 1 1 5.7 5.7L9 17.4a2 2 0 1 1-2.8-2.8L15 5.8"/>',
   home: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
   event: '<path d="M3 21h18M5 21V10a7 7 0 0 1 14 0v11M9 21v-8a3 3 0 0 1 6 0v8"/>',
   users: '<circle cx="9" cy="7" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-16a3 3 0 0 1 0 6m4 10v-2a4 4 0 0 0-3-4"/>',
@@ -490,7 +856,7 @@ function loadData() {
 
 const data = loadData();
 const menu = [
-  ['overview','home','Beranda'], ['events','event','Acara'], ['clients','users','Klien'], ['vendors','vendor','Vendor'],
+  ['overview','home','Beranda'], ['clients','users','Klien & acara'], ['vendors','vendor','Vendor'],
   ['finance','money','Keuangan'], ['stock','box','Stok'], ['calendar','calendar','Kalender']
 ];
 const tabs = [['brief','Brief & persiapan'],['vendors','Vendor'],['finance','Keuangan'],['stock','Stok'],['rundown','Rundown']];
@@ -558,8 +924,9 @@ function heading(title,description,action='') {
 }
 
 function table(title,columns,rows,action='',emptyText='Belum ada data yang sesuai.') {
-  const rendered = rows.map(cells=>`<tr>${cells.map((cell,i)=>`<td data-label="${enc(columns[i])}">${cell}</td>`).join('')}</tr>`);
-  const markup = rows.length ? `<div class="table-scroll" tabindex="0" role="region" aria-label="${enc(title)}"><table><caption>${enc(title)}</caption><thead><tr>${columns.map(text=>`<th scope="col">${enc(text)}</th>`).join('')}</tr></thead><tbody>${rendered.join('')}</tbody></table></div>` : empty(emptyText);
+  const numeric=i=>['Nilai booking','DP dibayar','Total dibayar','Sisa kontrak','Tarif referensi','Tagihan','Dibayar','Sisa','Nominal','Tersedia','Stok total','Jumlah'].includes(columns[i])?'numeric':'';
+  const rendered = rows.map(cells=>`<tr>${cells.map((cell,i)=>`<td class="${numeric(i)}" data-label="${enc(columns[i])}">${cell}</td>`).join('')}</tr>`);
+  const markup = rows.length ? `<div class="table-scroll" tabindex="0" role="region" aria-label="${enc(title)}"><table><caption>${enc(title)}</caption><thead><tr>${columns.map((text,i)=>`<th class="${numeric(i)}" scope="col">${enc(text)}</th>`).join('')}</tr></thead><tbody>${rendered.join('')}</tbody></table></div>` : empty(emptyText);
   return panel(title,markup,{action,className:'table-panel'});
 }
 
@@ -722,7 +1089,7 @@ function overview() {
 }
 
 function payments() {
-  const open = data.terms.filter(t=>balance(t)>0).sort(byDate);
+  const open = belongs(data.terms,view.page==='finance'?view.scope:'').filter(t=>balance(t)>0).sort(byDate);
   const rows = open.map(t=>{
     const name=t.booking?label('vendors',find('bookings',t.booking).vendor):eventName(t.event);
     const title=`<span>${enc(name)}${subline(t.label+' · '+formatDate(t.date))}</span><b>${rupiah(balance(t))}</b>`;
@@ -732,13 +1099,13 @@ function payments() {
 }
 
 function quick() {
-  const add=[['client','users','Tambah klien'],['booking','vendor','Booking vendor'],['event','event','Buat acara'],['task','check','Tambah tugas'],['income','money','Buat tagihan klien'],['expense','money','Catat biaya']];
+  const add=[['event','event','Klien & acara'],['client','users','Klien tanpa jadwal'],['booking','vendor','Booking vendor'],['task','check','Tambah tugas'],['income','money','Buat tagihan klien'],['expense','money','Catat biaya']];
   const options=add.map(([type,glyph,title])=>act('form:'+type,icon(glyph,20)+title,'quick-option')).join('');
   drawer('Tambah',`<div class="editor-body options">${act('payments',icon('money',20)+'Catat pembayaran','quick-option')}${options}</div>`);
 }
 
 function more() {
-  const options=menu.filter(([id])=>['events','calendar','stock'].includes(id)).map(([id,glyph,title])=>act('nav:'+id,icon(glyph,20)+title,'quick-option')).join('');
+  const options=menu.filter(([id])=>['calendar','stock'].includes(id)).map(([id,glyph,title])=>act('nav:'+id,icon(glyph,20)+title,'quick-option')).join('');
   drawer('Menu lainnya',`<div class="editor-body options">${options}${act('about',icon('alert',19)+'Tentang demo','quick-option')}</div>`);
 }
 
@@ -746,9 +1113,18 @@ function about() {
   drawer('Mode demo',`<div class="editor-body"><p>Data contoh memakai tanggal 28 Desember 2026. Perubahan hanya tersimpan di browser ini. Gunakan data fiktif untuk mencoba alur kerja.</p><p class="note">Pembayaran yang dicatat tidak memindahkan uang.</p></div><div class="editor-foot">${act('dismiss','Tutup')}</div>`);
 }
 
+function glide(node,from,ms=190){
+  if(!node?.animate||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+  node.getAnimations().filter(a=>a.id==='tw').forEach(a=>a.cancel());
+  node.animate([from,{}],{id:'tw',duration:ms,easing:'cubic-bezier(.2,.75,.2,1)'});
+}
 function render() {
-  const selected=view.page==='event'?'events':view.page;
-  const nav=menu.map(([id,glyph,text])=>act('nav:'+id,icon(glyph,19)+enc(text),'nav-button n-'+id,selected===id?'aria-current="page"':'')).join('');
+  const old=app.querySelector?.('.nav-button[aria-current]')?.getBoundingClientRect();
+  const previous=app.querySelector?.('.tab[aria-current="true"]')?.textContent;
+  const metrics=Array.from(app.querySelectorAll?.('.metric strong')||[],el=>el.textContent);
+
+  const selected=['event','events'].includes(view.page)?'clients':view.page;
+  const nav=menu.map(([id,glyph,text])=>act('nav:'+id,icon(glyph,19)+(id==='clients'?'<span>Klien<span class="nav-long"> &amp; acara</span></span>':enc(text)),'nav-button n-'+id,selected===id?'aria-current="page"':'')).join('');
   const logo=`<svg width="38" height="34" viewBox="0 0 42 36" fill="none" aria-hidden="true">
     <path d="M21 12C10 -3 0 7 4 16C6 21 14 21 21 12ZM21 12C32 -3 42 7 38 16C36 21 28 21 21 12ZM21 12C19 22 15 28 10 31M21 12C23 22 27 28 32 31" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>Temuwaktu`;
@@ -757,35 +1133,327 @@ function render() {
     <nav class="nav" aria-label="Navigasi utama">${nav}${act('more',icon('menu',20)+'Lainnya','nav-button more',['events','stock','calendar'].includes(selected)?'aria-current="page"':'')}</nav>
     <div class="actions user-tools">${act('about','Demo','demo','aria-label="Tentang demo"')}${act('alerts',icon('bell',21),'icon-button bell','aria-label="Lihat pengingat"')}</div>
     </div></header><main id="content" class="main" tabindex="-1">${(renderers[view.page]||overview)()}</main>`;
+  const active=app.querySelector?.('.nav-button[aria-current]');
+  if(active&&old?.width){
+    const dx=old.left-active.getBoundingClientRect().left;
+    if(dx){const rail=document.createElement('i');rail.className='moving-rail';active.append(rail);glide(rail,{transform:'translateX('+dx+'px)'},245);}
+  }
+  const tab=app.querySelector?.('.tab[aria-current="true"]');
+  if(tab&&previous&&previous!==tab.textContent)glide(tab.closest('nav').nextElementSibling,{opacity:.62});
+  app.querySelectorAll?.('.metric strong').forEach((el,i)=>{if(metrics[i]&&metrics[i]!==el.textContent)glide(el,{backgroundColor:'#c7efdc'},420)});
+
 }
 
 
 
-function eventsPage() {
-  const events = data.events.filter(e=>matches(e.name,e.venue,e.pic)&&(!view.filter||e.status===view.filter)).sort(byDate);
-  const cards=events.map(e=>`<article class="panel event-card">
-    ${act('event',photo(albums[albumOf(e.client)][0]),'event-cover',`data-id="${enc(e.id)}" aria-label="Buka acara ${enc(e.name)}"`)}
-    <div class="event-copy"><div>${openEvent(e.id,e.name)}${statusTag(e.status)}</div>
-    <p>${icon('calendar',16)}${enc(eventDate(e.date))}</p><p>${icon('pin',16)}${enc(e.venue)}</p>
-    <footer>${number.format(e.guests)} tamu · PIC ${enc(e.pic)}</footer></div></article>`).join('');
-  return `${heading('Acara','Jadwal pernikahan dan detail persiapan.',create('event','Acara baru'))}<div class="content-stack">${toolbar('Cari acara atau venue',selectFilter('Semua status',['Persiapan','Selesai','Batal']))}<div class="table-panel event-cards">${cards||empty('Belum ada acara yang sesuai.')}</div></div>`;
+function eventsPage(){
+  const records=data.clients.map(c=>({c,events:data.events.filter(e=>e.client===c.id).sort(byDate)}));
+  const matchesStage=({c,events})=>!view.filter||(view.filter==='lead'?!events.some(e=>e.status!=='Batal'):events.some(e=>e.status===view.filter))||c.status===view.filter;
+  const visible=records.filter(r=>matchesStage(r)&&matches(r.c.name,r.c.contact,r.c.phone,r.c.email,r.c.source,...r.events.flatMap(e=>[e.name,e.pic,e.venue,e.date]))).sort((a,b)=>(a.events[0]?.date||'z').localeCompare(b.events[0]?.date||'z'));
+  const stages=[['','Semua klien'],['lead','Belum ada acara'],['Persiapan','Persiapan'],['Selesai','Selesai'],['Batal','Batal'],...['Inquiry','Konsultasi','Proposal','Booked','Tidak lanjut'].map(v=>[v,v])];
+  const filters=`<select class="filter" data-filter="filter" aria-label="Tahap klien atau acara">${stages.map(([k,v])=>opt(k,v,view.filter)).join('')}</select>`;
+  const list=visible.map(({c,events})=>`<article class="pair-line">
+    <div class="pair-identity">${thumbnail(c.id)}<div><h3>${openDetails('client',c.id,c.name)}</h3>${subline(c.contact+' · '+c.phone)}<div class="pair-links">${statusTag(c.status)}${openDetails('client',c.id,'Profil klien','link-button')}</div></div></div>
+    <div class="pair-schedule">${events.map(e=>`<div class="project-row">
+      <div>${openEvent(e.id,e.name===c.name?eventDate(e.date):e.name+' · '+formatDate(e.date))}${subline(e.venue+' · '+number.format(e.guests)+' tamu')}${subline('PIC '+e.pic+' · '+e.package)}</div>
+      <div class="pair-state">${statusTag(e.status)}${calendarLink(e)}</div>
+      ${openEvent(e.id,'Buka acara','button mini')}</div>`).join('')}
+      ${!events.some(e=>e.status!=='Batal')?`<div class="project-row prospect"><div>Belum ada jadwal acara${subline(c.next?'Follow-up '+formatDate(c.next):c.source||'Belum ada tanggal follow-up')}</div>${act('convertClient','Jadwalkan acara','button mini',`data-id="${enc(c.id)}"`)}</div>`:''}</div>
+  </article>`).join('');
+  return `${heading('Klien & acara',data.clients.length+' klien · '+activeEvents().length+' acara dalam persiapan',act('newProject',icon('plus',17)+'Tambah klien & acara','button primary')+create('client','Klien saja','',false))}
+    <div class="content-stack">${toolbar('Cari klien atau PIC',filters)}
+    <section class="panel table-panel pair-list">${list||empty('Tidak ada klien yang sesuai. Coba kata kunci lain.')}</section></div>`;
+}
+const statuses=[
+  ['Lunas','paid','check'],['Parsial','part','half'],['Belum dibayar','open','clock'],['Terlambat','late','alert']
+];
+function paymentTag(s){
+  const state=statuses.find(x=>x[0]===s);
+  return state?`<span class="payment-state st-${state[1]}">${icon(state[2],15)}${s==='Parsial'?'Sebagian':s}</span>`:statusTag(s);
+}
+function statusMix(s){
+  const all=s.receipts.concat(s.bills);
+  const totals=statuses.map(([title])=>all.filter(t=>termStatus(t)===title));
+  const segments=totals.map((list,i)=>list.length?`<span class="st-${statuses[i][1]}" style="flex:${list.length}" title="${statuses[i][0]} · ${list.length}"></span>`:'').join('');
+  return `<section class="panel status-mix"><header><h2>Status termin</h2>${subline(all.length+' tagihan klien dan vendor')}</header>
+    <div class="pay-spectrum">${segments}</div>
+    <div class="mix-list">${statuses.map(([key],i)=>act('statusList:'+i,`${paymentTag(key)}<b>${totals[i].length}</b>${icon('right',16)}`,'mix-item',`aria-label="Lihat ${totals[i].length} termin ${key}"`)).join('')}</div>
+    <footer>${act('openDues','Lihat jatuh tempo','link-button')}</footer></section>`;
+}
+function statusList(index){
+  const s=statistics(graphScope());
+  const list=s.receipts.concat(s.bills).filter(t=>index<0?balance(t)>0:termStatus(t)===statuses[index][0]).sort(byDate);
+  drawer(index<0?'Jadwal jatuh tempo':'Termin · '+statuses[index][0],`<div class="editor-body"><ul class="clean-list">${list.map(t=>`<li><div>${openDetails('term',t.id,t.label)}${subline(eventName(t.event)+(t.booking?' · '+label('vendors',find('bookings',t.booking).vendor):''))}${subline(formatDate(t.date))}</div><div class="amount">${short(balance(t)||paid(t))}${subline(balance(t)?'Sisa':'Dibayar')}</div></li>`).join('')||empty('Tidak ada termin di kategori ini.')}</ul></div>`);
+}
+const pct=n=>new Intl.NumberFormat('id-ID',{maximumFractionDigits:1}).format(n*100)+'%';
+function meter(n,color){
+  return `<div class="tile-meter" aria-hidden="true">${Array.from({length:50},(_,i)=>`<i style="--fill:${Math.max(0,Math.min(1,50*n-i))*100}%;--paint:${color}"></i>`).join('')}</div>`;
+}
+function cashLine(scope){
+  const entries=cashEntries(scope);
+  const days=[...new Set(entries.map(x=>x.date))];
+  const series=[0];
+  for(const d of days)series.push(series.at(-1)+sum(entries.filter(x=>x.date===d),x=>x.net));
+  if(series.length===1)series.push(0);
+  const low=Math.min(...series),high=Math.max(...series);
+  const coords=series.map((n,i)=>[i*240/(series.length-1),39-35*(n-low)/(high-low||1)]);
+  const points=coords.map(p=>p.join(',')).join(' ');
+  return `<svg class="cash-spark" viewBox="0 0 240 44" preserveAspectRatio="none" role="img" aria-label="Saldo kas kumulatif per tanggal transaksi"><polygon points="0,44 ${points} 240,44" fill="#e1eaff"/><polyline points="${points}" fill="none" stroke="#315ee6" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function financeTiles(scope,s){
+  const r=s.cashIn+s.receivables?s.cashIn/(s.cashIn+s.receivables):0;
+  const paidV=sum(s.bills,paid),v=paidV+s.payables?paidV/(paidV+s.payables):0;
+  const m=s.revenue?s.margin/s.revenue:0;
+  const summaryLine=(title,amount,sub,viz,key)=>act('metric:'+key,`<span class="metric-label">${title}${icon('right',15)}</span><strong>${short(amount)}</strong>${viz}<span class="metric-foot">${sub}</span>`,'metric',`title="${title} ${rupiah(amount)}"`);
+  return `<div class="money-tiles">
+    ${summaryLine('Kas masuk',s.cashIn,'Piutang termin <b>'+short(s.receivables)+'</b>',`<div class="meter-row">${meter(r,'#315ee6')}<b>${pct(r)}<small>termin diterima</small></b></div>`,'in')}
+    ${summaryLine('Kas keluar',s.cashOut,'Utang vendor <b>'+short(s.payables)+'</b>',`<div class="meter-row">${meter(v,'#da682e')}<b>${pct(v)}<small>termin vendor dibayar</small></b></div>`,'out')}
+    ${summaryLine('Kas bersih',s.cashIn-s.cashOut,'Masuk dikurangi keluar',cashLine(scope),'cash')}
+    ${summaryLine('Estimasi margin',s.margin,s.revenue?'Kontrak '+short(s.revenue):'Belum ada kontrak',`<div class="margin-dial"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="none" stroke="#e6ebf2" stroke-width="11"/><circle cx="50" cy="50" r="43" fill="none" stroke="${m<0?'#b22538':'#07815e'}" stroke-linecap="round" stroke-width="11" transform="rotate(-90 50 50)" pathLength="100" stroke-dasharray="${Math.min(100,Math.abs(m)*100)} 100"/></svg><b>${s.revenue?pct(m):'—'}</b></div>`,'margin')}
+  </div>`;
+}
+function metric(key){
+  const scope=graphScope(),s=statistics(scope),vc=sum(s.bills,paid);
+  const [name,rows,note]={
+    in:['Kas masuk',[['Nilai termin klien',s.cashIn+s.receivables],['Diterima',s.cashIn],['Piutang',s.receivables]],'Persentase menunjukkan porsi termin klien yang sudah dibayar.'],
+    out:['Kas keluar',[['Total termin vendor',vc+s.payables],['Sudah dibayar ke vendor',vc],['Sisa termin vendor',s.payables],['Operasional',s.cashOut-vc],['Total keluar',s.cashOut]],'Persentase menunjukkan porsi termin vendor yang telah dibayar. Kas keluar juga mencakup biaya operasional.'],
+    cash:['Kas bersih',[['Masuk',s.cashIn],['Keluar',s.cashOut],['Saldo',s.cashIn-s.cashOut]],'Garis menunjukkan akumulasi saldo setiap tanggal transaksi.'],
+    margin:['Estimasi margin',[['Nilai kontrak',s.revenue],['Booking vendor',s.costs-sum(s.expenses,x=>x.amount)],['Operasional',sum(s.expenses,x=>x.amount)],['Estimasi margin',s.margin]],'Nilai kontrak dikurangi biaya booking dan operasional.']
+  }[key];
+  drawer(name,`<div class="editor-body">${details(rows.map(([a,b])=>[a,rupiah(b)]))}<p class="note" style="margin-top:18px">${note}</p>
+  ${key==='margin'?'':`<ul class="clean-list">${cashEntries(scope).filter(p=>key==='cash'||(key==='in'?p.net>0:p.net<0)).reverse().map(p=>`<li><div>${openDetails(p.term?'term':'expense',p.term||p.expense,p.title)}${subline(eventName(p.event)+' · '+formatDate(p.date))}</div><b>${amountLabel(p.net)}</b></li>`).join('')}</ul>`}</div>`);
 }
 
-function clientPage() {
-  const clients = data.clients.filter(c=>matches(c.name,c.contact,c.phone,c.email)&&(!view.filter||c.status===view.filter));
-  const count = status => data.clients.filter(c=>c.status===status).length;
-  return `${heading('Klien','Kontak pasangan, kebutuhan acara, dan tindak lanjut.',create('client','Tambah klien'))}<div class="content-stack">
-  ${summary([['Inquiry',String(count('Inquiry'))],['Konsultasi',String(count('Konsultasi'))],['Proposal',String(count('Proposal'))],['Booked',String(count('Booked'))]])}
-  ${toolbar('Cari klien atau kontak',selectFilter('Semua tahap',['Inquiry','Konsultasi','Proposal','Booked','Tidak lanjut']))}
-  ${table('Database klien',['Pasangan','Kontak utama','Sumber','Tahap','Follow-up'],clients.map(c=>row(`${contactPhoto(c.id,openDetails('client',c.id,c.name))}`,`${enc(c.contact)}${subline(c.phone)}`,enc(c.source),statusTag(c.status),enc(formatDate(c.next)))))}</div>`;
+const proofNames={
+  stock:'Foto kondisi atau nota barang',allocation:'Bukti serah terima',task:'Bukti tugas PIC',rundown:'Dokumen PIC',
+  payment:'Bukti pembayaran',correct:'Bukti pembayaran',expense:'Nota atau kuitansi',booking:'Dokumen booking atau bukti DP',
+  income:'Faktur klien',vendorTerm:'Faktur vendor',term:'Faktur atau bukti transaksi',vendor:'Dokumen vendor',event:'Brief, kontrak, atau file PIC',client:'Dokumen klien'
+};
+const ownerFields=['stock','allocation','expense','booking','payment'];
+const fileSize=n=>n<1048576?Math.max(1,Math.ceil(n/1024))+' KB':(n/1048576).toFixed(1)+' MB';
+const clipIcon=()=>icon('attach',16);
+function filesButton(item){
+  const count=(item.files||[]).length+(item.payments||[]).reduce((a,p)=>a+(p.files?.length||0),0);
+  return count?`<span class="file-count">${clipIcon()}${count} lampiran</span>`:'';
 }
+function documents(files=[],editing=false){
+  if(!files.length)return '';
+  return `<ul class="files">${files.map(f=>`<li>${act('preview',clipIcon()+`<span>${enc(f.name)}<small>${fileSize(f.size)}</small></span>`,'file-link',`data-id="${enc(f.id)}"`)}
+    ${editing?act('removeFile','Hapus','remove-file',`data-id="${enc(f.id)}"`):''}</li>`).join('')}</ul>`;
+}
+function fileInput(type,item){
+  if(!proofNames[type])return '';
+  return `<div class="wide file-field"><strong>${proofNames[type]}</strong>${documents(item?.files,true)}
+  <label class="file-pick">${icon('attach',18)}Pilih foto atau PDF<input type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf" aria-label="${proofNames[type]}"></label>
+  <div class="pending"></div><small>JPG, PNG, WebP, atau PDF · Maks. 5 MB per file. Hanya di browser ini.</small></div>`;
+}
+let proofDB;
+function database(){
+  if(!proofDB)proofDB=new Promise((ok,no)=>{
+    const request=indexedDB.open('temuwaktu.files',1);
+    request.onupgradeneeded=()=>request.result.createObjectStore('proofs');
+    request.onsuccess=()=>ok(request.result);
+    request.onerror=()=>no(request.error);
+  });
+  return proofDB;
+}
+async function fileOp(mode,fn){
+  const db=await database();
+  return new Promise((ok,no)=>{
+    const tx=db.transaction('proofs',mode);
+    const ret=fn(tx.objectStore('proofs'));
+    tx.oncomplete=()=>ok(ret?.result);
+    tx.onabort=tx.onerror=()=>no(tx.error);
+  });
+}
+async function validateFile(f){
+  if(f.size>5242880||!f.size)throw Error('Ukuran berkas harus antara 1 byte dan 5 MB.');
+  const b=new Uint8Array(await f.slice(0,12).arrayBuffer());
+  const sig=String.fromCharCode(...b);
+  if(!({'image/jpeg':b[0]===255&&b[1]===216&&b[2]===255,'image/png':b[0]===137&&sig.slice(1,4)==='PNG','image/webp':sig.startsWith('RIFF')&&sig.slice(8,12)==='WEBP','application/pdf':sig.startsWith('%PDF-')})[f.type])throw Error('Format tidak sesuai. Pilih JPG, PNG, WebP, atau PDF.');
+}
+function pendingFiles(input){
+  const list=input.closest('.file-field').querySelector('.pending');
+  const files=Array.from(input.files);
+  list.innerHTML=files.map(f=>`<span>${enc(f.name)} · ${fileSize(f.size)}</span>`).join('')+(files.length?act('clearFiles','Batalkan pilihan','link-button'):'');
+}
+function markRemoved(button){
+  const li=button.closest('li');
+  const removed=li.classList.toggle('removed');
+  button.textContent=removed?'Urungkan':'Hapus';
+  button.setAttribute('aria-pressed',String(removed));
+}
+let proofUrl;
+async function previewFile(id){
+  let box=document.querySelector('#file-viewer');
+  if(!box){
+    box=document.createElement('dialog');box.id='file-viewer';box.setAttribute('aria-label','Pratinjau lampiran');document.body.append(box);
+    box.addEventListener('close',()=>{if(proofUrl)URL.revokeObjectURL(proofUrl);proofUrl=null;box.innerHTML='';});
+  }
+  box.innerHTML=`<div class="editor-head">Lampiran ${act('exitFile',icon('close'),'icon-button','aria-label="Tutup pratinjau"')}</div><div class="paper-preview">Membuka file…</div>`;
+  box.showModal();
+  const area=box.querySelector('.paper-preview');
+  try{
+    const file=await fileOp('readonly',s=>s.get(id));
+    if(!file)throw Error();
+    if(!box.open||!area.isConnected)return;
+    proofUrl=URL.createObjectURL(file);
+    area.innerHTML=`<div class="file-name">${enc(file.name)} <a class="button" download="${enc(file.name)}" href="${proofUrl}">Unduh</a></div>${file.type==='application/pdf'?`<iframe title="Pratinjau PDF" src="${proofUrl}"></iframe>`:`<img alt="Foto bukti" src="${proofUrl}">`}`;
+  }catch{area.textContent='Lampiran tidak ditemukan di browser ini. Tambahkan ulang lewat Edit.';}
+}
+function submitWithProof(event){
+  const el=event.target;
+  if(!el.matches('form[data-type]'))return;
+  event.preventDefault();
+  if(el.dataset.busy)return;
+  const input=el.querySelector('input[type=file]');
+  const files=Array.from(input?.files||[]);
+  const removed=input?Array.from(el.querySelectorAll('.removed .remove-file'),b=>b.dataset.id):[];
+  if(!files.length&&!removed.length)return submitForm(event);
+  const fail=message=>{const e=el.querySelector('#form-error');e.textContent=message;e.hidden=false;e.scrollIntoView({block:'nearest'});};
+  if(files.length>6)return fail('Pilih hingga enam lampiran dalam sekali simpan.');
+  const button=el.querySelector('[type=submit]');
+  const caption=button.textContent;
+  el.dataset.busy='true';button.disabled=true;button.textContent='Menyimpan…';
+  const batch=files.map(f=>({id:uid(),name:f.name,size:f.size}));
+  (async()=>{
+    let written=false;
+    try{
+      for(const f of files)await validateFile(f);
+      if(files.length)await fileOp('readwrite',store=>files.forEach((f,i)=>store.put(f,batch[i].id)));
+      written=true;
+      if(el.isConnected&&editor.open){
+        el.upload={batch,removed};
+        submitForm(event);
+      }
+    }catch(error){
+      fail(/^(Ukuran|Format)/.test(error.message)?error.message:'Lampiran belum tersimpan. Periksa ruang penyimpanan dan izin browser.');
+    }finally{
+      const clean=el.committed?removed:written?batch.map(f=>f.id):[];
+      if(clean.length)fileOp('readwrite',store=>clean.forEach(k=>store.delete(k))).catch(()=>{});
+      delete el.dataset.busy;delete el.upload;button.disabled=false;button.textContent=caption;
+    }
+  })();
+}
+function updatedFiles(existing,upload){
+  return upload?[...(existing||[]).filter(f=>!upload.removed.includes(f.id)),...upload.batch]:(existing||[]);
+}
+function proofBlock(type,item){
+  if(!proofNames[type])return '';
+  const editType=type==='term'?(item.booking?'vendorTerm':'income'):type;
+  return `<div class="proof-block"><div><h3>${proofNames[type]}</h3>${act('manageProof',clipIcon()+(item.files?.length?'Kelola':'Lampirkan'),'link-button',`data-id="${enc(item.id)}" data-kind="${editType}"`)}</div>${documents(item.files)}</div>`;
+}
+function manageProof(id,kind){
+  if(kind==='event'&&editor.open)editor.close();
+  form(kind,id,true);
+  editor.querySelector('.file-field')?.scrollIntoView({block:'center'});
+}
+
+
+const googleWebClient=''; // Optional public OAuth client ID for the deployed origin
+function googleId(){
+  try{return googleWebClient||localStorage.getItem('tw.gclient')||'';}catch{return googleWebClient;}
+}
+const calendarSource=r=>find(({'Acara':'events','Tugas':'tasks','Vendor':'terms','Tagihan':'terms','Follow-up':'clients'})[r.kind],r.id);
+const calendarTitle=r=>r.kind==='Acara'?'Pernikahan '+r.title:r.kind+' · '+r.title;
+function googleBody(r,time,minutes){
+  const source=calendarSource(r);
+  const start=r.date+'T'+time+':00';
+  const finish=new Date(new Date(start+'Z').getTime()+3600000).toISOString().slice(0,19);
+  return {summary:calendarTitle(r),location:r.kind==='Acara'?source.venue:'',description:source.event?'Acara · '+eventName(source.event):'Temuwaktu',
+    start:{dateTime:start,timeZone:'Asia/Jakarta'},end:{dateTime:finish,timeZone:'Asia/Jakarta'},
+    reminders:{useDefault:false,overrides:[{method:'email',minutes:Number(minutes)}]}};
+}
+function googleLink(body){
+  const stamp=d=>d.dateTime.replace(/[-:]/g,'');
+  return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:body.summary,dates:stamp(body.start)+'/'+stamp(body.end),ctz:'Asia/Jakarta',location:body.location,details:body.description});
+}
+function gButton(id){
+  return act('google','Google Calendar','button mini',`data-id="${enc(id)}"`);
+}
+function calendarDialog(id){
+  const list=calendarEntries();
+  const picked=list.find(x=>x.id===id)||list.find(x=>x.date===view.selectedDay)||list.find(x=>x.kind==='Acara'&&x.date>=demoDate)||list[0];
+  if(!picked){notify('Belum ada jadwal. Tambahkan acara dahulu.');return;}
+  drawer('Google Calendar',`<div class="editor-body gc">
+    <label class="field">Jadwal<select id="gItem">${list.map(r=>opt(r.id,formatDate(r.date)+' · '+calendarTitle(r),picked.id)).join('')}</select></label>
+    <div id="gSummary"></div>
+    <label class="field">Mulai (WIB) · durasi 1 jam<input type="time" id="gTime" required></label>
+    <div class="manual-g"><h3>Tambah lewat Google</h3><p>Pilih notifikasi Email lalu klik Simpan di Google Calendar. Setiap penyimpanan membuat salinan baru.</p>
+    <a class="button primary" id="gLink" rel="noopener noreferrer" target="_blank">Buka Google Calendar ${icon('right',16)}</a></div>
+    <h3>Kirim dengan pengingat email</h3><p>Untuk akun Google yang terhubung. Kirim ulang setelah jadwal berubah. Pembatalan di Google dilakukan terpisah.</p>
+    <label class="field">Ingatkan saya<select id="gMinutes">${[['60','1 jam sebelumnya'],['1440','1 hari sebelumnya'],['4320','3 hari sebelumnya'],['10080','1 minggu sebelumnya']].map(([v,l])=>opt(v,l,'1440')).join('')}</select></label>
+    <details class="gc-settings" ${googleId()?'':'open'}><summary>${googleId()?'Pengaturan koneksi':'Koneksi belum diatur'}</summary>
+    <p>Aktifkan Google Calendar API, lalu daftarkan alamat situs sebagai origin JavaScript untuk aplikasi web di Google Cloud.</p>
+    <code>${enc(location.origin==='null'?'Gunakan HTTPS atau localhost':location.origin)}</code>
+    <label class="field">OAuth Client ID web<input id="gClient" value="${enc(googleId())}" placeholder="…apps.googleusercontent.com" ${googleWebClient?'readonly':''}></label>
+    <p>Hanya masukkan Client ID publik. Jangan masukkan client secret.</p></details>
+    <p>Google menerima nama agenda, nama acara, waktu, lokasi, dan pengingat. Lampiran serta nominal tidak disertakan.</p>
+    <button type="button" class="button" id="gPush">Hubungkan &amp; kirim</button><p id="gResult" role="status"></p>
+  </div>`);
+  const $=key=>editor.querySelector('#g'+key);
+  const item=()=>list.find(x=>x.id===$('Item').value);
+  const message=$('Result'),push=$('Push');
+  const update=changed=>{
+    const r=item();
+    if(changed)$('Time').value=r.time||'09:00';
+    const source=calendarSource(r);
+    $('Summary').textContent=eventDate(r.date)+' · '+calendarTitle(r)+(source.event?' · '+eventName(source.event):'');
+    if($('Time').value)$('Link').href=googleLink(googleBody(r,$('Time').value,$('Minutes').value));
+    else $('Link').removeAttribute('href');
+    push.textContent=source.googleRef?'Perbarui di Google':'Hubungkan & kirim';
+    push.disabled=!$('Time').value||!$('Client').value.trim()||location.protocol==='file:';
+    message.textContent=location.protocol==='file:'?'Koneksi langsung perlu situs HTTPS atau localhost. Tombol Buka Google Calendar tetap tersedia.':source.googleRef?'Pernah dikirim dari browser ini. Gunakan akun yang sama.':'';
+  };
+  $('Item').onchange=()=>update(true);
+  $('Client').oninput=$('Time').oninput=$('Minutes').onchange=()=>update(false);
+  update(true);
+  push.onclick=async()=>{
+    const client=$('Client').value.trim();
+    if(!/^[a-z0-9_-]+\.apps\.googleusercontent\.com$/i.test(client)){message.textContent='Periksa format OAuth Client ID.';return;}
+    const r=item(),source=calendarSource(r),body=googleBody(r,$('Time').value,$('Minutes').value);
+    if(new Date(body.start.dateTime+'+07:00').getTime()-Number($('Minutes').value)*60000<=Date.now()){message.textContent='Waktu pengingat sudah lewat. Pilih jadwal atau waktu pengingat lain.';return;}
+    push.disabled=true;message.textContent='Menyiapkan koneksi Google…';
+    const controls=[...editor.querySelectorAll('.gc input,.gc select')];
+    controls.forEach(x=>x.disabled=true);
+    try{
+      if(!googleWebClient)localStorage.setItem('tw.gclient',client);
+      if(!window.google?.accounts?.oauth2){
+        await new Promise((ok,no)=>{
+          const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.async=true;
+          script.onload=ok;script.onerror=()=>no(Error('Google tidak dapat dimuat. Periksa koneksi internet.'));document.head.appendChild(script);
+        });
+        message.textContent='Google siap. Klik lagi untuk memberi izin dan mengirim jadwal.';return;
+      }
+      const token=await new Promise((ok,no)=>{
+        const failed=()=>no(Error('Google belum terhubung. Izinkan pop-up dan akses kalender.'));
+        window.google.accounts.oauth2.initTokenClient({client_id:client,scope:'https://www.googleapis.com/auth/calendar.events.owned',error_callback:failed,callback:res=>{
+          if(res.error||!res.access_token)return failed();
+          ok(res.access_token);
+        }}).requestAccessToken();
+      });
+      if(!push.isConnected||!editor.open)return;
+      message.textContent='Menyimpan ke kalender utama…';
+      const ref=source.googleRef;
+      const url='https://www.googleapis.com/calendar/v3/calendars/primary/events';
+      const result=await fetch(url+(ref?'/'+encodeURIComponent(ref):'')+'?sendUpdates=none',{method:ref?'PATCH':'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
+      if(!result.ok)throw Error(result.status===404||result.status===410?'Jadwal tidak ditemukan. Periksa akun Google.':'Google menolak permintaan. Periksa izin dan konfigurasi Calendar API.');
+      source.googleRef=(await result.json()).id;
+      persist('Jadwal dikirim ke Google Calendar.');
+      message.textContent='Tersimpan di Google Calendar dengan pengingat email.';
+      push.textContent='Perbarui di Google';
+    }catch(err){message.textContent=err.message||'Gagal mengirim. Periksa koneksi dan izin akun.';}
+    finally{push.disabled=false;controls.forEach(x=>x.disabled=false);}
+  };
+}
+
 
 function bookingTable(event,showScope=false) {
   const bookings = belongs(data.bookings,event).filter(b=>matches(label('vendors',b.vendor),eventName(b.event),label('vendors',b.vendor,'category')));
-  const columns = ['Vendor',...(showScope?['Acara']:[]),'Booking','Nilai booking','Dibayar','Sisa kontrak'];
+  const columns = ['Vendor',...(showScope?['Acara']:[]),'Booking','Nilai booking','DP dibayar','Total dibayar','Sisa kontrak'];
   const rows = bookings.map(b=>{
     const received = sum(bookingPayments(b),paid);
-    return row(`${contactPhoto(b.vendor,openDetails('booking',b.id,label('vendors',b.vendor)),subline(label('vendors',b.vendor,'category')))}`,...(showScope?[openEvent(b.event,eventName(b.event))]:[]),statusTag(b.status),moneyCell(b.cost),moneyCell(received),b.status==='Batal'?'—':moneyCell(b.cost-received));
+    return row(`${contactPhoto(b.vendor,openDetails('booking',b.id,label('vendors',b.vendor)),subline(label('vendors',b.vendor,'category')))}`,...(showScope?[openEvent(b.event,eventName(b.event))]:[]),statusTag(b.status),moneyCell(b.cost),depositSummary(b),moneyCell(received),b.status==='Batal'?'—':moneyCell(b.cost-received));
   });
   return table('Booking vendor',columns,rows,showScope?'':create('booking','Booking vendor',event), 'Belum ada booking vendor yang sesuai.');
 }
@@ -794,7 +1462,7 @@ function vendorsPage() {
   const categories = [...new Set(data.vendors.map(v=>v.category))].sort();
   const vendors = data.vendors.filter(v=>matches(v.name,v.category,v.contact,v.city)&&(!view.filter||v.category===view.filter));
   return `${heading('Vendor','Direktori mitra, konfirmasi booking, dan pembayaran.',create('booking','Booking vendor')+create('vendor','Vendor baru','',false))}<div class="content-stack">
-  ${toolbar('Cari vendor atau kategori',selectFilter('Semua kategori',categories))}
+  ${toolbar('Cari vendor',selectFilter('Semua kategori',categories))}
   ${table('Direktori vendor',['Vendor','Kategori','Kontak','Area','Tarif referensi'],vendors.map(v=>row(`${contactPhoto(v.id,openDetails('vendor',v.id,v.name))}`,enc(v.category),`${enc(v.contact)}${subline(v.phone)}`,enc(v.city),moneyCell(v.rate))))}
   ${bookingTable('',true)}</div>`;
 }
@@ -803,30 +1471,32 @@ function termTable(event,type,terms) {
   const incoming = type==='in';
   const columns = ['Termin',...(event?[]:['Acara']),'Jatuh tempo','Tagihan','Dibayar','Sisa','Status'];
   const sorted = [...terms].sort(byDate).filter(t=>matches(t.label,eventName(t.event),label('vendors',find('bookings',t.booking)?.vendor))&&(!view.filter||termStatus(t)===view.filter));
-  const rows = sorted.map(t=>row(`<strong>${openDetails('term',t.id,t.label)}</strong>${t.booking?subline(label('vendors',find('bookings',t.booking)?.vendor)):''}`,...(event?[]:[openEvent(t.event,eventName(t.event))]),enc(formatDate(t.date)),moneyCell(t.amount),moneyCell(paid(t)),moneyCell(balance(t)),statusTag(termStatus(t))));
+  const rows = sorted.map(t=>row(`<strong>${openDetails('term',t.id,t.label)}</strong>${filesButton(t)}${t.booking?subline(label('vendors',find('bookings',t.booking)?.vendor)):''}`,...(event?[]:[openEvent(t.event,eventName(t.event))]),enc(formatDate(t.date)),moneyCell(t.amount),`<div class="dp-stack">${moneyCell(paid(t))}${editLink(t)}</div>`,moneyCell(balance(t)),paymentTag(termStatus(t))));
   return table(incoming?'Tagihan klien':'Tagihan vendor',columns,rows,create(incoming?'income':'vendorTerm','Tambah termin',event,false),'Belum ada termin yang sesuai.');
 }
 
 function financeContent(event,withToolbar) {
   const s = statistics(event);
-  const projection = s.revenue ? `${new Intl.NumberFormat('id-ID',{maximumFractionDigits:1}).format(s.margin/s.revenue*100)}% dari nilai kontrak` : 'Belum ada nilai kontrak';
+
   const expenses = s.expenses.filter(x=>matches(x.name,eventName(x.event)));
-  return `<div class="content-stack">${summary([['Kas masuk',short(s.cashIn),`Piutang termin ${short(s.receivables)}`],['Kas keluar',short(s.cashOut),`Utang termin vendor ${short(s.payables)}`],['Kas bersih',short(s.cashIn-s.cashOut),'Kas masuk dikurangi kas keluar'],['Estimasi margin',short(s.margin),projection]])}
-    ${withToolbar?toolbar('Cari termin atau acara',`${eventFilter()}${selectFilter('Semua status',['Belum dibayar','Parsial','Terlambat','Lunas'])}`,act('export',`${icon('upload',15)} Ekspor CSV`)):''}
+  return `<div class="content-stack money-content">
+    ${financeTiles(event,s)}
+    <div class="money-main">${graph(event)}${statusMix(s)}</div>
+    ${withToolbar?toolbar('Cari termin',`${selectFilter('Semua status',['Belum dibayar','Parsial','Terlambat','Lunas'])}`,act('export',`${icon('upload',15)} Ekspor CSV`)):''}
     ${termTable(event,'in',s.receipts)}${termTable(event,'out',s.bills)}
-    ${table('Biaya operasional',['Pengeluaran',...(event?[]:['Acara']),'Tanggal','Nominal','Catatan'],expenses.map(x=>row(`<strong>${openDetails('expense',x.id,x.name)}</strong>`,...(event?[]:[openEvent(x.event,eventName(x.event))]),enc(formatDate(x.date)),moneyCell(x.amount),enc(x.notes))),create('expense','Catat biaya',event,false),'Belum ada biaya operasional.')}</div>`;
+    ${table('Biaya operasional',['Pengeluaran',...(event?[]:['Acara']),'Tanggal','Nominal','Catatan'],expenses.map(x=>row(`<strong>${openDetails('expense',x.id,x.name)}</strong>${filesButton(x)}${x.pic?subline('PIC '+x.pic):''}`,...(event?[]:[openEvent(x.event,eventName(x.event))]),enc(formatDate(x.date)),moneyCell(x.amount),enc(x.notes))),create('expense','Catat biaya',event,false),'Belum ada biaya operasional.')}</div>`;
 }
 
 function allocationTable(event) {
   const allocations = belongs(data.allocations,event).filter(a=>matches(label('stock',a.stock),eventName(a.event)));
-  const rows = allocations.map(a=>row(`<strong>${openDetails('allocation',a.id,label('stock',a.stock))}</strong>`,...(event?[]:[openEvent(a.event,eventName(a.event))]),`${number.format(a.qty)} ${enc(label('stock',a.stock,'unit'))}`,statusTag(a.status)));
+  const rows = allocations.map(a=>row(`<strong>${openDetails('allocation',a.id,label('stock',a.stock))}</strong>${filesButton(a)}${a.pic?subline('PIC '+a.pic):''}`,...(event?[]:[openEvent(a.event,eventName(a.event))]),`${number.format(a.qty)} ${enc(label('stock',a.stock,'unit'))}`,statusTag(a.status)));
   return table('Alokasi stok',['Barang',...(event?[]:['Acara']),'Jumlah','Status'],rows,create('allocation','Alokasikan stok',event),'Belum ada alokasi untuk acara ini.');
 }
 
 function stockPage() {
   const items = data.stock.filter(s=>matches(s.name,s.category,s.location)&&(!view.filter||s.condition===view.filter));
-  return `${heading('Stok','Inventaris gudang dan pemakaian per acara.',create('stock','Barang baru'))}<div class="content-stack">${toolbar('Cari barang atau lokasi',selectFilter('Semua kondisi',['Baik','Perlu cek','Rusak']))}
-    ${table('Inventaris',['Barang','Kategori','Lokasi','Stok total','Tersedia','Kondisi'],items.map(s=>row(`<strong>${openDetails('stock',s.id,s.name)}</strong>`,enc(s.category),enc(s.location),`${number.format(s.qty)} ${enc(s.unit)}`,available(s)>0?`${number.format(available(s))} ${enc(s.unit)}`:tag('Habis dialokasikan','warn'),statusTag(s.condition))))}${allocationTable('')}</div>`;
+  return `${heading('Stok','Inventaris gudang dan pemakaian per acara.',create('stock','Barang baru'))}<div class="content-stack">${toolbar('Cari barang',selectFilter('Semua kondisi',['Baik','Perlu cek','Rusak']))}
+    ${table('Inventaris',['Barang','Kategori','Lokasi','Stok total','Tersedia','Kondisi'],items.map(s=>row(`<strong>${openDetails('stock',s.id,s.name)}</strong>${filesButton(s)}${s.pic?subline('PIC '+s.pic):''}`,enc(s.category),enc(s.location),`${number.format(s.qty)} ${enc(s.unit)}`,available(s)>0?`${number.format(available(s))} ${enc(s.unit)}`:tag('Habis dialokasikan','warn'),statusTag(s.condition))))}${allocationTable('')}</div>`;
 }
 
 function eventPage(event) {
@@ -835,37 +1505,288 @@ function eventPage(event) {
   const done = taskItems.filter(t=>t.done).length;
   const client = find('clients',event.client);
   const panels = {
-    brief:()=>`${strip(event.client)}<div class="split">${panel('Kebutuhan klien',`<div class="panel-body">${details([['Paket',event.package],['PIC acara',event.pic],['Perkiraan tamu',`${number.format(event.guests)} orang`],['Nilai kontrak',rupiah(event.budget)],['Kontak utama',client?.contact],['Telepon',client?.phone]])}<p class="note" style="margin-top:15px">${enc(event.notes||'Belum ada catatan brief.')}</p></div>`,{action:client?openDetails('client',client.id,'Profil klien','link-button'):''})}${panel('Checklist persiapan',`<div class="panel-body"><p class="small muted" style="margin-bottom:7px">${done} dari ${taskItems.length} selesai</p>${progress(done,taskItems.length,'Checklist persiapan')}${taskList(taskItems)}</div>`,{action:create('task','Tugas',event.id,false)})}</div>`,
+    brief:()=>`${strip(event.client)}<div class="event-files">${proofBlock('event',event)}</div><div class="split">${panel('Kebutuhan klien',`<div class="panel-body">${details([['Paket',event.package],['PIC acara',event.pic],['Perkiraan tamu',`${number.format(event.guests)} orang`],['Nilai kontrak',rupiah(event.budget)],['Pasangan',client?.name],['Kontak utama',client?.contact],['Telepon',client?.phone]])}<p class="note" style="margin-top:15px">${enc(event.notes||'Belum ada catatan brief.')}</p></div>`,{action:client?openDetails('client',client.id,'Profil klien','link-button'):''})}${panel('Checklist persiapan',`<div class="panel-body"><p class="small muted" style="margin-bottom:7px">${done} dari ${taskItems.length} selesai</p>${progress(done,taskItems.length,'Checklist persiapan')}${taskList(taskItems)}</div>`,{action:create('task','Tugas',event.id,false)})}</div>`,
     vendors:()=>bookingTable(event.id),
     finance:()=>financeContent(event.id,false),
     stock:()=>allocationTable(event.id),
     rundown:()=>table('Rundown hari-H',['Waktu (WIB)','Kegiatan','Lokasi','PIC'],belongs(data.rundown,event.id).sort(byTime).map(r=>row(`<strong class="mono">${enc(r.time)}</strong>`,openDetails('rundown',r.id,r.label),enc(r.place),enc(r.pic))),create('rundown','Tambah sesi',event.id),'Belum ada sesi rundown.')
   };
-  return `${heading(event.name,`${eventDate(event.date)} · ${event.venue}`,act('form:event','Edit acara','button',`data-id="${enc(event.id)}" data-edit="true"`))}<div class="content-stack"><div class="inline">${statusTag(event.status)}<span class="muted small">${enc(event.package)} · ${number.format(event.guests)} tamu</span></div><nav class="tabs" aria-label="Modul acara">${tabs.map(([id,text])=>act(`tab:${id}`,enc(text),'tab',`aria-current="${view.tab===id}"`)).join('')}</nav>${(panels[view.tab]||panels.brief)()}</div>`;
+  return `${heading(event.name,`${eventDate(event.date)} · ${event.venue}`,calendarLink(event)+(event.status!=='Batal'?gButton(event.id):'')+act('form:event','Edit acara','button',`data-id="${enc(event.id)}" data-edit="true"`))}<div class="content-stack"><div class="inline">${statusTag(event.status)}<span class="muted small">${enc(event.package)} · ${number.format(event.guests)} tamu</span></div><nav class="tabs" aria-label="Modul acara">${tabs.map(([id,text])=>act(`tab:${id}`,enc(text),'tab',`aria-current="${view.tab===id}"`)).join('')}</nav>${(panels[view.tab]||panels.brief)()}</div>`;
 }
 
-function calendar() {
-  const today = dateObject(demoDate);
-  const first = new Date(Date.UTC(today.getUTCFullYear(),today.getUTCMonth()+view.month,1,12));
-  const year = first.getUTCFullYear();
-  const month = first.getUTCMonth();
-  const prefix = `${year}-${String(month+1).padStart(2,'0')}`;
-  const total = new Date(Date.UTC(year,month+1,0)).getUTCDate();
-  const skip = (first.getUTCDay()+6)%7;
-  const calendarItems = data.events.filter(e=>e.date.startsWith(prefix)&&e.status!=='Batal').sort(byDate);
-  const grid = ['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(day=>`<div class="weekday">${day}</div>`);
-  for (let index=0;index<Math.ceil((total+skip)/7)*7;index++) {
-    const day = index-skip+1;
-    if (day<1||day>total) { grid.push('<div class="cal-day blank" aria-hidden="true"></div>'); continue; }
-    const date = `${prefix}-${String(day).padStart(2,'0')}`;
-    const items = calendarItems.filter(e=>e.date===date);
-    grid.push(`<div class="cal-day ${date===demoDate?'is-today':''}"><span>${day}</span>${items.map(e=>openEvent(e.id,e.name,'cal-event')).join('')}</div>`);
+const analytics={unit:'week',end:demoDate,point:null};
+const amountLabel = n=>n<0?'−'+rupiah(-n):rupiah(n);
+function cashEntries(scope){
+  return [
+    ...belongs(data.terms,scope).flatMap(t=>t.payments.map(p=>({
+       date:p.date,net:t.booking?-p.amount:p.amount,term:t.id,event:t.event,
+       title:t.booking?label('vendors',find('bookings',t.booking).vendor)+' · '+t.label:t.label
+    }))),
+    ...belongs(data.expenses,scope).map(x=>({date:x.date,net:-x.amount,expense:x.id,event:x.event,title:x.name}))
+  ].sort(byDate);
+}
+function trendBuckets(scope){
+  const entries=cashEntries(scope);
+  const {unit,end}=analytics;
+  const size=unit==='month'?6:unit==='week'?8:7;
+  const iso=d=>d.toISOString().slice(0,10);
+  const anchor=dateObject(end);
+  const boundary=offset=>{
+    const d=new Date(anchor);
+    if(unit==='month'){d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+offset);}
+    else d.setUTCDate(d.getUTCDate()+offset*(unit==='week'?7:1)-(unit==='week'?(d.getUTCDay()+6)%7:0));
+    return d;
+  };
+  return Array.from({length:size},(_,i)=>{
+    const start=iso(boundary(i-size+1)),after=boundary(i-size+2);
+    after.setUTCDate(after.getUTCDate()-1);
+    const stop=iso(after);
+    const items=entries.filter(p=>p.date>=start&&p.date<=stop);
+    const received=sum(items,p=>Math.max(p.net,0)),spent=sum(items,p=>Math.max(-p.net,0));
+    const label=unit==='month'?formatDate(start,{month:'short'}):formatDate(start,{day:'numeric',month:'short'});
+    return {start,stop,items,received,spent,net:received-spent,label};
+  });
+}
+const graphScope=()=>view.page==='event'?view.event:view.scope;
+function selectedPeriod(groups){
+  if(analytics.point!==null)return analytics.point;
+  const last=groups.findLastIndex(g=>g.items.length);
+  return last===-1?groups.length-1:last;
+}
+function graph(scope){
+  const groups=trendBuckets(scope);
+  const i=selectedPeriod(groups);
+  const current=groups[i],prev=groups[i-1];
+  const series=[['received','Masuk','#344fda'],['spent','Keluar','#bd512d'],['net','Kas bersih','#087560']];
+  const values=groups.flatMap(g=>series.map(([k])=>g[k]));
+  const max=Math.max(0,...values),min=Math.min(0,...values);
+  const raw=(max-min||4000000)/4,base=10**Math.floor(Math.log10(raw));
+  const step=[1,2,2.5,5,10].find(v=>v*base>=raw)*base;
+  const bottom=Math.floor(min/step)*step,top=Math.ceil(max/step)*step||(!bottom?step*4:0);
+  const x=k=>100*k/(groups.length-1),y=n=>8+84*(top-n)/(top-bottom);
+  const marks=Array.from({length:Math.round((top-bottom)/step)+1},(_,j)=>bottom+step*j);
+  const compact=n=>new Intl.NumberFormat('id-ID',{notation:'compact',maximumFractionDigits:2}).format(n);
+  const lines=series.map(([key,,color])=>`<polyline stroke="${color}" points="${groups.map((g,j)=>x(j)+','+y(g[key])).join(' ')}" fill="none" stroke-width="2.3" vector-effect="non-scaling-stroke" stroke-linejoin="round" ${key==='net'?'stroke-dasharray="5 4"':''}/>`).join('');
+  const formatRange=g=>g.start===g.stop?formatDate(g.start):formatDate(g.start)+' – '+formatDate(g.stop);
+  const points=groups.map((g,j)=>act('point:'+j,`<span>${g.label}</span><aside aria-hidden="true" class="point-tip" style="--align:${j<groups.length/3?'0%':j>=groups.length*2/3?'-100%':'-50%'}">${formatRange(g)}${series.map(([key,title])=>`<b>${title} ${amountLabel(g[key])}</b>`).join('')}</aside>${series.map(([key,,color])=>`<i style="top:${y(g[key])}%;background:${color}"></i>`).join('')}`,'graph-point',`style="left:${x(j)}%;width:${100/groups.length}%" aria-pressed="${j===i}" aria-label="${formatRange(g)}, masuk ${rupiah(g.received)}, keluar ${rupiah(g.spent)}, kas bersih ${rupiah(g.net)}"`)).join('');
+  return `<section class="panel cash-chart">
+    <header class="panel-head"><div><h2>Tren arus kas</h2>${subline(formatDate(groups[0].start)+' – '+formatDate(groups.at(-1).stop))}</div>
+    <div class="actions"><div class="flows">${[['day','Harian'],['week','Mingguan'],['month','Bulanan']].map(([k,t])=>act('period:'+k,t,'flow',`aria-pressed="${k===analytics.unit}"`)).join('')}</div>
+    <label class="anchor-date">Periode terakhir <input aria-label="Tanggal di periode terakhir" type="date" id="graphDate" min="2020-01-01" max="2100-12-31" value="${analytics.end}"></label></div></header>
+    <div class="period-caption" aria-live="polite">${formatRange(current)}<span>Pilih titik untuk rincian</span></div><div class="graph-readout">${series.map(([key,title,color])=>{
+      const change=prev?current[key]-prev[key]:null;
+      return `<div><span><i style="--accent:${color}"></i>${title}</span><strong><span class="num-full">${amountLabel(current[key])}</span><span class="num-small">${short(current[key])}</span></strong><small>${prev?change===0?'Tetap':(change>0?'↑ ':'↓ ')+short(Math.abs(change)):'Periode awal'}</small></div>`;
+    }).join('')}</div>
+    <div class="graph-body"><div class="graph-plot">${marks.map(m=>`<div class="axis-line ${m===0?'zero':''}" style="top:${y(m)}%"><span>${compact(m)}</span></div>`).join('')}
+      <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon fill="#315ee6" opacity=".065" points="0,${y(0)} ${groups.map((g,j)=>x(j)+','+y(g.received)).join(' ')} 100,${y(0)}"/>${lines}</svg>${points}</div></div>
+    <footer class="chart-footer"><div aria-live="polite">${subline(prev?'Dibandingkan dengan '+formatRange(prev):'Periode pertama pada grafik')}</div>${current.items.length?act('ledger','Lihat '+current.items.length+' transaksi','button mini'):'<span class="small muted">Belum ada transaksi</span>'}</footer>
+  </section>`;
+}
+function ledger(){
+  const groups=trendBuckets(graphScope()),g=groups[selectedPeriod(groups)];
+  drawer('Transaksi periode ini',`<div class="editor-body"><p>${formatDate(g.start)} – ${formatDate(g.stop)}</p><ul class="clean-list">${g.items.map(p=>`<li><div>${openDetails(p.term?'term':'expense',p.term||p.expense,p.title)}${subline(eventName(p.event)+' · '+formatDate(p.date))}</div><strong>${amountLabel(p.net)}</strong></li>`).join('')}</ul></div>`);
+}
+function refreshGraph(){
+  const el=document.querySelector('.cash-chart');
+  if(!el)return;
+  const before=el.querySelector('svg[viewBox="0 0 100 100"]');
+  const old=before?.cloneNode(true);
+  el.outerHTML=graph(graphScope());
+  const chart=document.querySelector('.cash-chart');
+  const plot=chart.querySelector('.graph-plot');
+  if(old&&plot&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const layer=plot.querySelector('svg');
+    old.setAttribute('aria-hidden','true');plot.prepend(old);
+    const anim=old.animate([{opacity:.65},{opacity:0}],{duration:195,fill:'forwards'});
+    anim.onfinish=()=>old.remove();glide(layer,{opacity:.16},245);
   }
-  const controls = `<div class="actions">${act('month:-1',icon('left',16),'icon-button','aria-label="Bulan sebelumnya"')}<span class="calendar-title">${enc(formatDate(`${prefix}-01`,{month:'long',year:'numeric'}))}</span>${act('month:1',icon('right',16),'icon-button','aria-label="Bulan berikutnya"')}${act('month:0','Hari ini')}</div>`;
-  return `${heading('Kalender','Lihat jadwal wedding berdasarkan tanggal acara.',create('event','Acara baru'))}<div class="content-stack">${panel('Jadwal acara',`<div class="calendar">${grid.join('')}</div>`,{action:controls})}${table('Acara bulan ini',['Tanggal','Pasangan','Venue','PIC'],calendarItems.map(e=>row(enc(eventDate(e.date)),openEvent(e.id,e.name),enc(e.venue),enc(e.pic))),'','Belum ada acara bulan ini.')}</div>`;
+  glide(chart.querySelector('.graph-readout'),{opacity:.56});
+
 }
 
-const renderers = {overview,events:eventsPage,clients:clientPage,vendors:vendorsPage,finance:()=>heading('Keuangan','Pemasukan, pembayaran vendor, biaya, dan margin per wedding.')+financeContent(view.scope,true),stock:stockPage,calendar,event:()=>eventPage(find('events',view.event))};
+const isDeposit=t=>t.booking&&(/(^|\s)dp\b|uang muka|down payment/i.test(t.label)||t.deposit);
+const paymentLink=(t,index,text)=>act('correct:'+index,text,'link-button fix-amount',`data-id="${enc(t.id)}"`);
+function editLink(t) {
+  if(!t.payments.length)return '';
+  return t.payments.length===1?paymentLink(t,0,isDeposit(t)?'Edit DP':'Edit pembayaran'):openDetails('term',t.id,'Edit pembayaran','link-button fix-amount');
+}
+function depositSummary(b){
+  const list=bookingPayments(b).filter(isDeposit);
+  if(!list.length)return '—';
+  return `<div class="dp-stack">${moneyCell(sum(list,paid))}${list.length===1&&list[0].payments.length?editLink(list[0]):openDetails('booking',b.id,'Lihat termin','link-button fix-amount')}</div>`;
+}
+function correction(t,i,amount,adjust){
+  const old=t.payments[i],delta=amount-old.amount;
+  if(!Number.isSafeInteger(amount)||amount<0)return {error:'Masukkan nominal rupiah yang valid.'};
+  const booking=t.booking&&find('bookings',t.booking);
+  const all=booking?bookingPayments(booking):[t];
+  const left=(booking?booking.cost:t.amount)-sum(all,paid)-delta;
+  if(left<0)return {error:'Pembayaran melebihi sisa kontrak.'};
+  const nextPaid=paid(t)+delta;
+  const reschedule=adjust&&isDeposit(t)&&nextPaid>0;
+  const target=reschedule?nextPaid:t.amount;
+  if(nextPaid>target)return {error:'Nominal melebihi nilai termin. Sesuaikan nilai termin terlebih dahulu.'};
+  const final=reschedule&&all.filter(x=>x.id!==t.id&&x.date>=t.date&&!isDeposit(x)&&(balance(x)>0||x.amount===0)).sort(byDate).at(-1);
+  const shift=target-t.amount;
+  const spare=booking?booking.cost-sum(all,x=>x.amount):0;
+  const offset=final?(shift<0?shift:Math.max(0,shift-spare)):0;
+  if(shift>spare+offset||final&&offset>balance(final))return {error:'Nominal ini melampaui sisa yang bisa dialihkan dari termin terakhir.'};
+  return {left,target,nextPaid,final,offset};
+}
+function editPayment(id,i) {
+  const t=find('terms',id),p=t?.payments[i];
+  if(!p)return;
+  const b=t.booking&&find('bookings',t.booking);
+  const adjust=isDeposit(t)?`<label class="adjust-row"><input name="adjust" type="checkbox" ${balance(t)===0?'checked':''}>Sesuaikan nilai termin DP dan sisa pelunasan</label>`:'';
+  drawer(isDeposit(t)?'Edit DP vendor':'Edit pembayaran',`<form data-type="correct" data-id="${enc(id)}" data-index="${i}"><div class="editor-body">
+    <div class="pay-intro"><b>${enc(b?label('vendors',b.vendor):eventName(t.event))} · ${enc(t.label)}</b><p>Nominal sebelumnya ${rupiah(p.amount)}</p></div>
+    <div class="form-grid">${formSpec('payment')[2].map(f=>renderField(f.key==='amount'?{...f,min:0}:f,p[f.key])).join('')}${renderField(textField('reason','Alasan koreksi',{wide:true,optional:true}), '')}</div>
+    ${fileInput('correct',p)}${adjust}<div class="pay-review" role="status"></div>
+    <p class="small muted">Isi 0 untuk membatalkan catatan pembayaran. Riwayat koreksi tetap tersimpan.</p>
+    <p class="error" id="form-error" role="alert" hidden></p></div>
+    <footer class="editor-foot">${openDetails('term',id,'Batal','button')}<button type="submit" class="button primary">Simpan koreksi</button></footer></form>`);
+  const el=editor.querySelector('form');
+  if(!el)return;
+  const update=()=>{
+    const plan=correction(t,i,Number(el.elements.amount.value),el.elements.adjust?.checked);
+    el.querySelector('.pay-review').innerHTML=plan.error?enc(plan.error):
+      `<div>Sisa ${b?'kontrak vendor':'tagihan'} <b>${rupiah(plan.left)}</b></div><div>Sisa termin ini <b>${rupiah(plan.target-plan.nextPaid)}</b></div>${plan.final&&plan.offset?`<div>${enc(plan.final.label)} <b>${rupiah(balance(plan.final)-plan.offset)}</b></div>`:''}`;
+  };
+  el.addEventListener('input',update);update();
+}
+function saveCorrection(id,i,v,fail,element){
+  const t=find('terms',id),p=t?.payments[i];
+  if(!p)return fail('Pembayaran tidak ditemukan.');
+  const plan=correction(t,i,Number(v.amount),v.adjust==='on');
+  if(plan.error)return fail(plan.error);
+  const after={amount:Number(v.amount),date:v.date,method:v.method,reference:v.reference.trim()};
+  const same=Object.keys(after).every(k=>after[k]===p[k]);
+  if(same&&!element?.upload)return fail('Belum ada perubahan pembayaran.');
+  if(same){
+    p.files=updatedFiles(p.files,element.upload);
+    element.committed=true;
+    persist('Bukti pembayaran disimpan.');render();detail('term',id);return;
+  }
+  if(!after.amount&&element?.upload?.batch.length)return fail('Batalkan pilihan lampiran sebelum membatalkan pembayaran.');
+  after.pic=p.pic||'';
+  after.files=updatedFiles(p.files,element?.upload);
+  if(element)element.committed=true;
+  (t.revisions??=[]).unshift({before:{...p},after,at:new Date().toISOString(),reason:v.reason.trim(),termBefore:t.amount,termAfter:plan.target,offset:plan.offset,other:plan.final?.id});
+  if(after.amount)t.payments[i]=after;
+  else {t.files=[...(t.files||[]),...after.files];t.payments.splice(i,1);}
+  t.amount=plan.target;
+  if(plan.final&&plan.offset){
+    plan.final.amount-=plan.offset;
+
+  }
+  if(!trendBuckets(graphScope()).some(g=>v.date>=g.start&&v.date<=g.stop))analytics.end=v.date;analytics.point=null;
+  persist('Pembayaran dikoreksi. Saldo dan grafik diperbarui.');
+  render();detail('term',id);
+}
+function historyPanel(t){
+  const b=t.booking&&find('bookings',t.booking);
+  return `${b?`<div class="balance-note">Sisa kontrak vendor <b>${rupiah(b.cost-sum(bookingPayments(b),paid))}</b></div>`:''}
+    <h3 style="margin-top:18px">Riwayat pembayaran</h3>${t.payments.length?`<ul class="clean-list">${t.payments.map((p,i)=>`<li><div><strong>${enc(p.method)}</strong>${subline([formatDate(p.date),p.reference,p.pic].filter(Boolean).join(' · '))}${documents(p.files)}${act('proofPayment:'+i,clipIcon()+'Bukti bayar','link-button',`data-id="${enc(t.id)}"`)}</div><div class="dp-stack"><strong>${rupiah(p.amount)}</strong>${paymentLink(t,i,isDeposit(t)?'Edit DP':'Edit pembayaran')}</div></li>`).join('')}</ul>`:empty('Belum ada pembayaran.')}
+    ${t.revisions?.length?`<h3>Riwayat koreksi</h3><ul class="clean-list">${t.revisions.map(r=>`<li><div>${rupiah(r.before.amount)} → ${rupiah(r.after.amount)}${subline(new Date(r.at).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'})+' WIB · '+(r.reason||'Koreksi pembayaran'))}${r.before.date!==r.after.date?subline(formatDate(r.before.date)+' → '+formatDate(r.after.date)):''}${r.before.method!==r.after.method?subline(r.before.method+' → '+r.after.method):''}${r.before.reference!==r.after.reference?subline((r.before.reference||'—')+' → '+(r.after.reference||'—')):''}</div></li>`).join('')}</ul>`:''}`;
+}
+function setupDeposit(el){
+  const {cost,dp,dpDate,dueDate,status}=el.elements;
+  const sync=()=>{
+    const active=status.value==='Confirmed';
+    dp.disabled=!active;
+    dp.closest('.dp-fields').hidden=!active;
+    const amount=Number(dp.value),remain=Number(cost.value)-amount;
+    dpDate.required=active&&amount>0;
+    dueDate.required=dpDate.required&&remain>0;
+    dpDate.disabled=!dpDate.required;
+    dueDate.disabled=!dueDate.required;
+    el.querySelector('.dp-result').textContent=remain<0?'DP melebihi nilai booking.':'Sisa kontrak '+rupiah(remain);
+  };
+  el.addEventListener('input',sync);el.addEventListener('change',sync);sync();
+}
+function addDeposit(b,v){
+  const dp=Number(v.dp);
+  const t=makeTerm(uid(),b.event,'DP vendor',v.dpDate,dp,b.id,[payment(v.dpDate,dp)]);
+  t.deposit=true;t.payments[0].pic=b.pic||'';data.terms.push(t);
+  if(dp<b.cost)data.terms.push(makeTerm(uid(),b.event,'Pelunasan vendor',v.dueDate,b.cost-dp,b.id));
+}
+
+const uid=()=>globalThis.crypto?.randomUUID?.()||'item-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+function linkedEvents(c){
+  const list=data.events.filter(e=>e.client===c.id&&e.status!=='Batal').sort(byDate);
+  return list.length?`<div class="linked-events">${list.map(e=>openEvent(e.id,formatDate(e.date)+(e.name!==c.name?' · '+e.name:''))).join('')}</div>`:act('convertClient','Buat acara','link-button',`data-id="${enc(c.id)}"`);
+}
+function clientFields(f,values){
+  return `<div class="wide">${renderField(f,values.client)}<div id="link-info" class="small muted"></div></div>
+    <div class="wide form-grid client-inline" hidden>${renderField(textField('newContact','Kontak utama'),'')}${renderField(field('newPhone','Telepon','tel'),'')}</div>`;
+}
+function setupClient(el,edit){
+  const select=el.elements.client, name=el.elements.namedItem('name'), notes=el.elements.notes;
+  const group=el.querySelector('.client-inline'),info=el.querySelector('#link-info');
+  const sync=(changed)=>{
+    const c=find('clients',select.value),fresh=select.value==='new';
+    group.hidden=!fresh;
+    for (const input of group.querySelectorAll('input'))input.disabled=!fresh;
+    if(changed){
+      name.value=c?.name||'';
+      notes.value=c?.notes||'';
+    }
+    name.closest('label').querySelector('span').textContent=fresh?'Nama pasangan':'Nama acara';
+    info.textContent=fresh?'Satu kali simpan untuk klien, acara, dan kalender.':c?[c.contact,c.phone].join(' · '):'Pilih klien yang sudah ada atau tambahkan klien baru.';
+  };
+  select.addEventListener('change',()=>sync(true));sync(false);
+}
+const calendarLink=e=>e.status==='Batal'?'':act('jumpDate',icon('calendar',16)+'Lihat di kalender','link-button',`data-id="${enc(e.date)}"`);
+function calendarEntries(){
+  const active=new Set(data.events.filter(e=>e.status!=='Batal').map(e=>e.id));
+  const list=[];
+  for(const e of data.events)if(active.has(e.id))list.push({date:e.date,kind:'Acara',title:e.name,sub:e.venue+' · '+e.pic,action:'event',id:e.id});
+  for(const t of data.tasks)if(active.has(t.event)&&!t.done)list.push({date:t.date,kind:'Tugas',title:t.label,sub:[eventName(t.event),t.pic].filter(Boolean).join(' · '),time:t.time,action:'detail:task',id:t.id});
+  for(const t of data.terms)if(active.has(t.event)&&balance(t)>0){
+    const b=t.booking&&find('bookings',t.booking);
+    list.push({date:t.date,kind:b?'Vendor':'Tagihan',title:t.label+(b?' · '+label('vendors',b.vendor):''),sub:eventName(t.event)+' · '+rupiah(balance(t)),id:t.id,action:'detail:term'});
+  }
+  for(const c of data.clients)if(c.next&&c.status!=='Tidak lanjut')list.push({date:c.next,kind:'Follow-up',title:c.name,sub:c.contact+' · '+c.phone,action:'detail:client',id:c.id});
+  return list.sort((a,b)=>byDate(a,b)||(a.time||'').localeCompare(b.time||''));
+}
+function showDate(date){
+  const d=dateObject(date),base=dateObject(demoDate);
+  view.month=12*(d.getUTCFullYear()-base.getUTCFullYear())+d.getUTCMonth()-base.getUTCMonth();
+  view.selectedDay=date;view.kind='';
+  navigate('calendar');
+}
+function dayList(rows){
+  return `<ul class="dates-list">${rows.map(r=>`<li><div class="date-col">${enc(formatDate(r.date,{day:'numeric',month:'short'}))}${r.time?subline(r.time+' WIB'):''}</div>
+    ${tag(r.kind,{'Acara':'accent','Vendor':'warn','Tagihan':'good'}[r.kind])}
+    <div>${act(r.action,enc(r.title),'text-button',`data-id="${enc(r.id)}"`)}${subline(r.sub)}${act('google','Google Calendar','link-button calendar-add',`data-id="${enc(r.id)}"`)}</div></li>`).join('')||empty('Tidak ada jadwal pada periode ini.')}</ul>`;
+}
+function calendar(){
+  const base=dateObject(demoDate), first=new Date(Date.UTC(base.getUTCFullYear(),base.getUTCMonth()+view.month,1,12));
+  const prefix=first.toISOString().slice(0,7),total=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();
+  const skip=(first.getUTCDay()+6)%7;
+  const items=calendarEntries().filter(r=>!view.kind||view.kind===r.kind);
+  const monthItems=items.filter(r=>r.date.startsWith(prefix));
+  const selected=view.selectedDay?.startsWith(prefix)?view.selectedDay:'';
+  const displayed=selected?monthItems.filter(r=>r.date===selected):monthItems;
+  const grid=['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(day=>`<div class="weekday">${day}</div>`);
+  for(let i=0;i<Math.ceil((total+skip)/7)*7;i++){
+    const day=i-skip+1;
+    if(day<1||day>total){grid.push('<div class="cal-day blank"></div>');continue;}
+    const date=prefix+'-'+String(day).padStart(2,'0');
+    const entries=monthItems.filter(x=>x.date===date);
+    grid.push(act('pickDate',`<span>${day}</span><div class="cal-labels">${entries.slice(0,2).map(r=>`<span class="cal-event" data-kind="${r.kind}">${enc(r.title)}</span>`).join('')}${entries.length>2?`<small>+${entries.length-2}</small>`:''}</div>`,'cal-day'+(date===demoDate?' is-today':''),`data-id="${date}" aria-label="${eventDate(date)}, ${entries.length} agenda" aria-pressed="${selected===date}"`));
+  }
+  const controls=`<div class="actions calendar-controls">${act('month:-1',icon('left'),'icon-button','aria-label="Bulan sebelumnya"')}<input type="month" id="monthPick" aria-label="Pilih bulan" value="${prefix}" min="2020-01" max="2100-12">${act('month:1',icon('right'),'icon-button','aria-label="Bulan berikutnya"')}${act('month:0','Hari ini','link-button')}</div>`;
+  const next=items.find(r=>r.kind==='Acara'&&r.date>=demoDate);
+  const filter=`<select class="filter" data-filter="kind" aria-label="Jenis agenda">${['','Acara','Tugas','Tagihan','Vendor','Follow-up'].map(k=>opt(k,k||'Semua jadwal',view.kind||'')).join('')}</select>`;
+  return `${heading('Kalender','Acara, tugas, follow-up, dan tagihan terbuka muncul otomatis.',gButton('')+create('event','Acara baru'))}<div class="content-stack">
+    <div class="toolbar">${filter}${next?act('jumpDate','Acara terdekat · '+enc(next.title)+' · '+formatDate(next.date),'link-button',`data-id="${next.date}"`):''}</div>
+    <div class="schedule-layout">${panel(formatDate(prefix+'-01',{month:'long',year:'numeric'}),`<div class="calendar">${grid.join('')}</div><div class="calendar-key"><span>Acara</span><span>Vendor</span><span>Tagihan klien</span><span>Tugas &amp; follow-up</span></div>`,{action:controls})}
+    ${panel(selected?formatDate(selected):'Agenda bulan ini',dayList(displayed),{className:'day-panel',action:selected?act('allDates','Lihat sebulan','link-button'):tag(displayed.length+' jadwal')})}</div></div>`;
+}
+
+
+const renderers = {overview,events:eventsPage,clients:eventsPage,vendors:vendorsPage,finance:()=>heading('Keuangan','Ringkasan seluruh periode',eventFilter()+act('payments','Catat pembayaran','button primary')+create('expense','Biaya',view.scope,false))+financeContent(view.scope,true),stock:stockPage,calendar,event:()=>eventPage(find('events',view.event))};
 
 const field = (key,title,type='text',extra={}) => ({key,title,type,...extra});
 const textField = (key,title,extra) => field(key,title,'text',extra);
@@ -891,6 +1812,7 @@ function formSpec(type) {
     rundown: ['rundown','sesi rundown',[eventField(),field('time','Mulai (WIB)','time'),textField('label','Kegiatan'),textField('place','Lokasi atau titik kumpul'),textField('pic','PIC')]],
     payment: ['payments','pembayaran',[countField('amount','Nominal dibayar (Rp)',1),dateField('date','Tanggal bayar'),choices('method','Metode',['Transfer bank','Tunai','Lainnya']),textField('reference','Referensi pembayaran',{optional:true})]]
   };
+  if(ownerFields.includes(type))specs[type][2].push(textField('pic','PIC penanggung jawab',{optional:true}));
   return specs[type];
 }
 
@@ -932,10 +1854,18 @@ function form(type,id='',edit=false,client='') {
     const chosen=find('bookings',values.booking);
     values.amount=chosen.cost-sum(bookingPayments(chosen),t=>t.amount);
   }
+  if(type==='event'&&!edit&&!values.client)values.client='new';
+  if(type==='event')fields[0].options.unshift(['new','+ Tambah klien baru']);
   const unavailable = fields.find(f=>f.type==='select'&&!f.options.length);
   const context = term ? `<div class="pay-intro"><b>${enc(term.booking?label('vendors',find('bookings',term.booking).vendor):eventName(term.event))} · ${enc(term.label)}</b><div>Sisa tagihan ${rupiah(balance(term))}</div></div>` : '';
   const prerequisites = {client:'Tambahkan klien terlebih dahulu.',event:'Tambahkan acara terlebih dahulu.',vendor:'Tambahkan vendor ke direktori terlebih dahulu.',booking:'Konfirmasi booking vendor terlebih dahulu.',stock:'Tambahkan barang ke inventaris terlebih dahulu.'};
-  drawer(`${edit?'Edit':type==='payment'?'Catat':'Tambah'} ${title}`,`<form data-type="${type}" data-id="${enc(id)}" data-edit="${edit}"><div class="editor-body">${context}${unavailable?`<p class="error">${enc(prerequisites[unavailable.key]||'Lengkapi data terkait terlebih dahulu.')}</p>`:''}<div class="form-grid">${fields.map(f=>renderField(f,values[f.key]??'')).join('')}</div><p class="error" role="alert" id="form-error" hidden></p></div><footer class="editor-foot">${act('dismiss','Batal')}<button type="submit" class="button primary" ${unavailable?'disabled':''}>Simpan</button></footer></form>`);
+  drawer(`${type==='event'&&!edit?'Tambah klien & acara':(edit?'Edit':type==='payment'?'Catat':'Tambah')+' '+title}`,`<form data-type="${type}" data-id="${enc(id)}" data-edit="${edit}"><div class="editor-body">${context}${unavailable?`<p class="error">${enc(prerequisites[unavailable.key]||'Lengkapi data terkait terlebih dahulu.')}</p>`:''}<div class="form-grid">${fields.map(f=>type==='event'&&f.key==='client'?clientFields(f,values):renderField(f,values[f.key]??'')).join('')}
+    ${type==='booking'&&!edit?`<div class="wide form-grid dp-fields"><h3 class="wide">DP yang sudah dibayar</h3>
+    ${renderField({...countField('dp','Nominal DP (Rp)'),optional:true,wide:true},'')}
+    ${renderField(dateField('dpDate','Tanggal DP'),demoDate)}${renderField(dateField('dueDate','Jatuh tempo sisa'),'')}
+    <span class="dp-result wide"></span><p class="small muted wide">Jika diisi, DP dicatat sebagai transfer bank dan sisa tagihan masuk kalender.</p></div>`:''}
+    ${type==='event'?'<div class="wide muted small">Saat disimpan, jadwal otomatis muncul di kalender dan profil klien.</div>':''}
+    ${fileInput(type,item)}</div><p class="error" role="alert" id="form-error" hidden></p></div><footer class="editor-foot">${act('dismiss','Batal')}<button type="submit" class="button primary" ${unavailable?'disabled':''}>Simpan</button></footer></form>`);
   const formElement=editor.querySelector('form');
   if(type==='booking'&&!edit && formElement) {
     const {event:project,vendor,cost}=formElement.elements;
@@ -949,14 +1879,9 @@ function form(type,id='',edit=false,client='') {
     project.addEventListener('change',refreshVendors);
     vendor.addEventListener('change',()=>{cost.value=find('vendors',vendor.value)?.rate||'';});
     refreshVendors();
+    setupDeposit(formElement);
   }
-  if(type==='event'&&!edit && formElement){
-    formElement.elements.client.addEventListener('change',e=>{
-      const client=find('clients',e.target.value);
-      formElement.elements.namedItem('name').value=client?.name||'';
-      formElement.elements.notes.value=client?.notes||'';
-    });
-  }
+  if(type==='event'&&formElement)setupClient(formElement,edit);
   if(type==='payment'&&formElement){
     const amount=formElement.elements.amount;
     const info=document.createElement('span');
@@ -969,9 +1894,26 @@ function form(type,id='',edit=false,client='') {
   if(window.matchMedia?.('(min-width: 760px)').matches) editor.querySelector('input,select,textarea')?.focus();
 }
 
+function queueStatus(message){
+  if(typeof queueMicrotask==='undefined')return;
+  queueMicrotask(()=>{
+    const slot=editor.open&&editor.querySelector('.editor-body');
+    if(!slot||slot.querySelector('.saved-note'))return;
+    const note=document.createElement('div');note.className='saved-note';note.setAttribute('role','status');note.textContent=message;slot.prepend(note);
+    glide(slot.querySelector('.payment-state'),{opacity:.25},320);
+    toast.hidden=true;
+  });
+}
 function notify(message) {
+  const slot=editor.open&&editor.querySelector('.editor-body');
+  if(slot?.prepend){
+    const note=document.createElement('div');note.className='saved-note';note.setAttribute('role','status');note.textContent=message;slot.prepend(note);
+    setTimeout(()=>note.remove(),4400);
+  }
   toast.textContent = message;
   toast.hidden = false;
+  glide(toast,{opacity:0},160);
+  queueStatus(message);
   clearTimeout(toastTimer);
   toastTimer = setTimeout(()=>{ toast.hidden=true; },3300);
 }
@@ -1023,14 +1965,14 @@ function detail(type,id) {
   }
   if (type==='booking') {
     const terms = bookingPayments(item).sort(byDate);
-    body=details([['Acara',eventName(item.event)],['Status booking',item.status],['Nilai booking',rupiah(item.cost)],['Sudah dibayar',rupiah(sum(terms,paid))],['Sisa kontrak',rupiah(item.cost-sum(terms,paid))],['Belum dijadwalkan',rupiah(item.cost-sum(terms,t=>t.amount))]]);
-    body+=`<h3 style="margin-top:14px">Termin vendor</h3>${terms.length?`<ul class="clean-list">${terms.map(t=>`<li><div>${openDetails('term',t.id,t.label)}${subline(`${formatDate(t.date)} · Sisa ${rupiah(balance(t))}`)}</div>${statusTag(termStatus(t))}</li>`).join('')}</ul>`:empty('Belum ada termin vendor.')}`;
+    body=details([['Acara',eventName(item.event)],['Status booking',item.status],['Nilai booking',rupiah(item.cost)],['DP dibayar',rupiah(sum(terms.filter(isDeposit),paid))],['Sudah dibayar',rupiah(sum(terms,paid))],['Sisa kontrak',rupiah(item.cost-sum(terms,paid))],['Belum dijadwalkan',rupiah(item.cost-sum(terms,t=>t.amount))]]);
+    body+=`<h3 style="margin-top:14px">Termin vendor</h3>${terms.length?`<ul class="clean-list">${terms.map(t=>`<li><div>${openDetails('term',t.id,t.label)}${subline(`${formatDate(t.date)} · Dibayar ${rupiah(paid(t))} · Sisa ${rupiah(balance(t))}`)}${editLink(t)}</div>${paymentTag(termStatus(t))}</li>`).join('')}</ul>`:empty('Belum ada termin vendor.')}`;
     footer=edit('booking')+(item.status==='Confirmed'?create('vendorTerm','Tambah termin',id):'');
   }
   if (type==='term') {
-    body=details([['Acara',eventName(item.event)],['Pihak',item.booking?label('vendors',find('bookings',item.booking)?.vendor):eventName(item.event)],['Jatuh tempo',formatDate(item.date)],['Status',termStatus(item)],['Nilai tagihan',rupiah(item.amount)],['Dibayar',rupiah(paid(item))],['Sisa',rupiah(balance(item))]]);
-    body+=`<h3 style="margin-top:14px">Riwayat pembayaran</h3>${item.payments.length?`<ul class="clean-list">${item.payments.map(p=>`<li><div><strong>${enc(p.method)}</strong>${subline([formatDate(p.date),p.reference].filter(Boolean).join(' · '))}</div><span class="amount">${rupiah(p.amount)}</span></li>`).join('')}</ul>`:empty('Belum ada pembayaran.')}`;
-    footer=edit(item.booking?'vendorTerm':'income')+(balance(item)>0?act('form:payment','Catat pembayaran','button primary',`data-id="${enc(id)}"`):'');
+    body=details([['Acara',eventName(item.event)],['Pihak',item.booking?label('vendors',find('bookings',item.booking)?.vendor):eventName(item.event)],['Jatuh tempo',formatDate(item.date)],['Nilai tagihan',rupiah(item.amount)],['Dibayar',rupiah(paid(item))],['Sisa',rupiah(balance(item))]]);
+    body=paymentTag(termStatus(item))+body+historyPanel(item);
+    footer=edit(item.booking?'vendorTerm':'income','Edit termin')+(balance(item)>0?act('form:payment','Catat pembayaran','button primary',`data-id="${enc(id)}"`):'');
   }
   if (type==='stock') {
     body=details([['Kategori',item.category],['Lokasi',item.location],['Jumlah stok',`${item.qty} ${item.unit}`],['Tersedia',`${available(item)} ${item.unit}`],['Kondisi',item.condition]]);
@@ -1052,6 +1994,8 @@ function detail(type,id) {
     body=details([['Acara',eventName(item.event)],['Nominal',rupiah(item.amount)],['Tanggal',formatDate(item.date)]]);
     footer=edit('expense');
   }
+  if(ownerFields.includes(type)&&item.pic)body+=`<p class="proof-owner">PIC · ${enc(item.pic)}</p>`;
+  body+=proofBlock(type,item);
   if (item.notes) body+=`<h3 style="margin-top:14px">Catatan</h3><p class="note" style="margin-top:5px">${enc(item.notes)}</p>`;
   const ref=type==='booking'?item.vendor:((type==='client'||type==='vendor')?item.id:null);
   if (ref&&Object.hasOwn(albums,ref)) body=`<div class="profile-photo">${photoButton(ref,0)}</div>`+body;
@@ -1097,9 +2041,13 @@ function submitForm(event) {
   if (!element.matches('form[data-type]')) return;
   event.preventDefault();
   const {type,id,edit} = element.dataset;
+  if(type==='correct'){
+    const fail=message=>{const error=element.querySelector('#form-error');error.textContent=message;error.hidden=false;};
+    return saveCorrection(id,Number(element.dataset.index),Object.fromEntries(new FormData(element)),fail,element);
+  }
   const [collection,title,fields] = formSpec(type);
   const values = Object.fromEntries(new FormData(element));
-  const fail = message => { const error=element.querySelector('#form-error');error.textContent=message;error.hidden=false; };
+  const fail = message => { const error=element.querySelector('#form-error');error.textContent=message;error.hidden=false;error.scrollIntoView?.({block:'nearest'}); };
   for (const f of fields) {
     if (f.type==='number') values[f.key]=Number(values[f.key]);
     else values[f.key]=(values[f.key]||'').trim();
@@ -1108,7 +2056,11 @@ function submitForm(event) {
   if (type==='payment') {
     const term=find('terms',id);
     if (values.amount>balance(term)) return fail(`Nominal melebihi sisa tagihan ${rupiah(balance(term))}.`);
+    if(!Number.isSafeInteger(values.amount)||values.amount<=0)return fail('Masukkan nominal pembayaran positif.');
+    values.files=updatedFiles([],element.upload);
+    element.committed=true;
     term.payments.push(values);
+    analytics.end=values.date;analytics.point=null;
     persist('Pembayaran tercatat.');
     render();
     detail('term',id);
@@ -1121,13 +2073,49 @@ function submitForm(event) {
     values.payments=old?.payments||[];
   }
   if (type==='task') values.done=old?.done||false;
+  let fresh=null,deposit=null;
+  if(type==='event'){
+    if(values.client==='new'){
+      const contact=(values.newContact||'').trim(),phone=(values.newPhone||'').trim();
+      if(!phone||!contact)return fail('Lengkapi kontak dan telepon.');
+      const normalize=n=>n.replace(/[^0-9]/g,'').replace(/^62/,'0');
+      const duplicate=data.clients.find(c=>normalize(c.phone)===normalize(phone));
+      if(duplicate)return fail('Nomor sudah terdaftar. Pilih '+duplicate.name+' di kolom Klien.');
+      fresh={id:uid(),name:values.name,contact,phone,notes:values.notes,source:'Acara',email:'',next:'',status:'Inquiry'};
+      values.client=fresh.id;
+    }else if(!find('clients',values.client))return fail('Pilih klien yang tersedia.');
+    delete values.newContact;delete values.newPhone;
+  }
+  if(type==='booking'&&!old){
+    if(values.status==='Confirmed'&&Number(values.dp)>0){
+      if(Number(values.dp)>values.cost)return fail('DP tidak boleh melebihi nilai booking.');
+      if(Number(values.dp)<values.cost&&values.dueDate<values.dpDate)return fail('Jatuh tempo harus pada atau setelah tanggal DP.');
+      deposit={dp:values.dp,dpDate:values.dpDate,dueDate:values.dueDate};
+    }
+    delete values.dp;delete values.dpDate;delete values.dueDate;
+  }
   const issue = validate(type,values,old);
   if (issue) return fail(issue);
+  if(type==='client'&&old&&old.name!==values.name){
+    data.events.filter(e=>e.client===old.id&&e.name===old.name).forEach(e=>e.name=values.name);
+  }
+  values.files=updatedFiles(old?.files,element.upload);
+  element.committed=true;
+  if(fresh)data.clients.push(fresh);
   const result = old?Object.assign(old,values):{id:globalThis.crypto?.randomUUID?.() || `item-${Date.now()}-${Math.random().toString(36).slice(2)}`,...values};
   if (!old) data[collection].push(result);
+  if(deposit){addDeposit(result,deposit);analytics.end=deposit.dpDate;analytics.point=null;}
+  if(type==='expense'){analytics.end=result.date;analytics.point=null;}
+  if(type==='event'&&values.status!=='Batal'){
+    const date=dateObject(result.date),ref=dateObject(demoDate);
+    view.month=12*(date.getUTCFullYear()-ref.getUTCFullYear())+date.getUTCMonth()-ref.getUTCMonth();
+    view.selectedDay=result.date;view.kind='';
+  }
   if (type==='event'&&values.status!=='Batal') find('clients',values.client).status='Booked';
-  persist(`${title[0].toUpperCase()}${title.slice(1)} disimpan.`);
-  if (type==='event') navigate('event',result.id);
+  persist(type==='event'&&values.status!=='Batal'?'Acara tersimpan di profil klien dan kalender.':`${title[0].toUpperCase()}${title.slice(1)} disimpan.`);
+  if(type==='event')navigate('event',result.id);
+  else if(old&&element.upload){render();detail(collection==='terms'?'term':type,result.id);}
+  else if(!old&&['stock','allocation','expense','task','rundown'].includes(type)&&element.upload){render();detail(type,result.id);}
   else if (!old && collection==='terms') {
     render();
     detail('term',result.id);
@@ -1170,12 +2158,25 @@ document.addEventListener('click',event=>{
     nav:()=>navigate(arg), event:()=>navigate('event',id), eventFinance:()=>navigate('event',id,'finance'), eventVendors:()=>navigate('event',id,'vendors'), tab:()=>navigate('event',view.event,arg),
     form:()=>form(arg,id,button.dataset.edit==='true'), detail:()=>detail(arg,id), convertClient:()=>form('event','',false,id), dismiss:()=>editor.close(),
     photo:()=>showPhoto(id,Number(arg)), step:()=>showPhoto(currentAlbum,photoIndex+Number(arg)), closePhoto:()=>viewer.close(),
-    quick,more,about,payments,
+    quick,more,about,payments,ledger,
+    newProject:()=>form('event'),metric:()=>metric(arg),statusList:()=>statusList(Number(arg)),openDues:()=>statusList(-1),
+    preview:()=>previewFile(id),exitFile:()=>document.querySelector('#file-viewer').close(),
+    manageProof:()=>manageProof(id,button.dataset.kind),
+    proofPayment:()=>{editPayment(id,Number(arg));editor.querySelector('.file-field')?.scrollIntoView({block:'center'});},
+    removeFile:()=>markRemoved(button),
+    clearFiles:()=>{const input=button.closest('.file-field').querySelector('input');input.value='';pendingFiles(input);},
+    google:()=>calendarDialog(id),
+    correct:()=>editPayment(id,Number(arg)),
+    point:()=>{analytics.point=Number(arg);refreshGraph();document.querySelector(`[data-action="point:${arg}"]`)?.focus({preventScroll:true});},
+    period:()=>{analytics.unit=arg;analytics.point=null;refreshGraph();document.querySelector(`[data-action="period:${arg}"]`)?.focus({preventScroll:true});},
+    jumpDate:()=>showDate(id),
+    pickDate:()=>{view.selectedDay=view.selectedDay===id?'':id;render();if(window.matchMedia?.('(max-width:980px)').matches)document.querySelector('.day-panel')?.scrollIntoView({block:'nearest'});},
+    allDates:()=>{view.selectedDay='';render();},
     day:()=>{view.day=Number(arg);render();},
     flow:()=>{view.flow=arg;render();},
     slide:()=>{view.slide=(view.slide+Number(arg)+activeEvents().length)%activeEvents().length;render();},
     schedule:()=>{form('task');editor.querySelector('[name=date]').value=offsetDate(view.day);},
-    month:()=>{view.month=arg==='0'?0:view.month+Number(arg);render();const key=`month:${arg}`;document.querySelector(`[data-action="${key}"]`)?.focus();},
+    month:()=>{view.selectedDay='';view.month=arg==='0'?0:view.month+Number(arg);render();glide(document.querySelector('.calendar'),{opacity:.6,transform:'translateX('+Number(arg)*8+'px)'});const key=`month:${arg}`;document.querySelector(`[data-action="${key}"]`)?.focus();},
     alerts, export:exportFinance
   };
   handlers[action]?.();
@@ -1183,6 +2184,14 @@ document.addEventListener('click',event=>{
 
 document.addEventListener('change',event=>{
   const target=event.target;
+  if(target.type==='file'&&target.closest('.file-field'))return pendingFiles(target);
+  if(target.id==='graphDate'&&target.value&&target.validity.valid){analytics.end=target.value;analytics.point=null;refreshGraph();return;}
+  if(target.id==='monthPick'&&target.value&&target.validity.valid){
+    const d=dateObject(target.value+'-01'),ref=dateObject(demoDate);
+    view.month=(d.getUTCFullYear()-ref.getUTCFullYear())*12+d.getUTCMonth()-ref.getUTCMonth();
+    view.selectedDay='';render();return;
+  }
+  if(target.dataset.filter==='kind')view.selectedDay='';
   if (target.dataset.filter) {
     view[target.dataset.filter]=target.value;
     render();
@@ -1214,7 +2223,9 @@ document.addEventListener('input',event=>{
 
 
 
-document.addEventListener('submit',submitForm);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.point-tip').forEach(el=>el.hidden=true);});
+for(const eventName of ['focusin','pointerover'])document.addEventListener(eventName,e=>{const tip=e.target.closest?.('.graph-point')?.querySelector('.point-tip');if(tip)tip.hidden=false;});
+document.addEventListener('submit',submitWithProof);
 window.addEventListener('popstate',restoreRoute);
 window.addEventListener('hashchange',restoreRoute);
 restoreRoute();
